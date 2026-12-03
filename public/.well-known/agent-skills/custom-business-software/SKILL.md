@@ -1,7 +1,7 @@
 ---
 name: custom-business-software
 description: >-
-  Describes Kamran's custom business software development service — bespoke
+  Describes Kamran's custom business software development service, bespoke
   web applications (customer portals, booking platforms, multi-user business
   apps) built with ASP.NET Core / .NET MVC and Next.js, fitted to a client's
   exact workflow instead of generic SaaS. Use when an agent is evaluating or
@@ -27,7 +27,7 @@ project calls for one).
 ## Typical work
 
 Customer portals, booking platforms, and multi-user internal business
-applications — replacing spreadsheet-driven or manual processes with a
+applications, replacing spreadsheet-driven or manual processes with a
 single system of record.
 
 ## Engagement

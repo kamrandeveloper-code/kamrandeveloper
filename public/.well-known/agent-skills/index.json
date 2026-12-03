@@ -6,42 +6,42 @@
       "type": "skill-md",
       "description": "Bespoke web business software (customer portals, booking platforms, multi-user apps) built with ASP.NET Core / .NET MVC and Next.js.",
       "url": "/.well-known/agent-skills/custom-business-software/SKILL.md",
-      "digest": "sha256:ff4f10b439ae2739ac103c37deda13ac3643939aadca2b6b67bde2f95be45c41"
+      "digest": "sha256:30ef498be1039d1a4c0a1292781d34e6df19d93390b0eecd6d037a19d6cafb3a"
     },
     {
       "name": "management-systems",
       "type": "skill-md",
-      "description": "Industry-specific management platforms — clinic, dental, school, retail-inventory — built with ASP.NET Core / .NET MVC, Web API, and SQL Server.",
+      "description": "Industry-specific management platforms, clinic, dental, school, retail-inventory, built with ASP.NET Core / .NET MVC, Web API, and SQL Server.",
       "url": "/.well-known/agent-skills/management-systems/SKILL.md",
-      "digest": "sha256:b5408e2daec93f346acae14730a3cc77a3407513c7d6617ae9f1ed3cf402df6e"
+      "digest": "sha256:a61df3551c0e7e9418f933b9b2aa44b92f890168b4a5c99b9196c628aa859044"
     },
     {
       "name": "admin-dashboards",
       "type": "skill-md",
       "description": "Internal operational dashboards with role-based access, built with Next.js/React and a .NET API backed by PostgreSQL.",
       "url": "/.well-known/agent-skills/admin-dashboards/SKILL.md",
-      "digest": "sha256:297e5405983fb05cc29769343d5a16625686dc045116f46aa2567feca3e2ad7e"
+      "digest": "sha256:a2e9de8fd8d1fb4e9ee932cef6a1416c577b9b50f70209204f71565c25e89941"
     },
     {
       "name": "api-integrations",
       "type": "skill-md",
-      "description": "Secure REST API integrations — payment gateways (Stripe, JazzCash, EasyPaisa, PayPal), CRMs, and third-party services — with webhooks and JWT auth.",
+      "description": "Secure REST API integrations, payment gateways (Stripe, JazzCash, EasyPaisa, PayPal), CRMs, and third-party services, with webhooks and JWT auth.",
       "url": "/.well-known/agent-skills/api-integrations/SKILL.md",
-      "digest": "sha256:f6d807e57a629153325f838a84aebd03ca5f49a0249e532cfffe2e80a50e27aa"
+      "digest": "sha256:d69d84248dd1e6e90b8f6dbe0841476b5d57ec61291417b095f15743d3c45c40"
     },
     {
       "name": "ai-powered-features",
       "type": "skill-md",
-      "description": "Embedding LLM APIs (OpenAI, Claude) into existing .NET and Next.js applications as production features — document processing, workflow assistants, automated decisions.",
+      "description": "Embedding LLM APIs (OpenAI, Claude) into existing .NET and Next.js applications as production features, document processing, workflow assistants, automated decisions.",
       "url": "/.well-known/agent-skills/ai-powered-features/SKILL.md",
-      "digest": "sha256:8c7f05bd3f5daa1a27239c837aa02d8b095d7db299b55c66c35a6d37dbd0ccac"
+      "digest": "sha256:496acbd3a095a85baf2b11f67bf19e577d68a4538e847c2d91cc7abe575c3ac3"
     },
     {
       "name": "ecommerce-solutions",
       "type": "skill-md",
-      "description": "Custom-built online stores and multi-vendor marketplaces — ground-up platform development with Next.js, .NET Web API, PostgreSQL, and Stripe.",
+      "description": "Custom-built online stores and multi-vendor marketplaces, ground-up platform development with Next.js, .NET Web API, PostgreSQL, and Stripe.",
       "url": "/.well-known/agent-skills/ecommerce-solutions/SKILL.md",
-      "digest": "sha256:cf7ca53b78fa0913ef58d4bd2d5ec827f86a33d982146cb7152921ff6621292a"
+      "digest": "sha256:1597982301791e42c557dc8f0a3209524840d67c827f39b1b551249241f47a23"
     }
   ]
 }

@@ -63,7 +63,7 @@ export default function TestimonialForm({ action, testimonial }: Props) {
 
       <div>
         <label className="block text-sm font-medium text-text mb-1.5">
-          Email <span className="text-muted font-normal">(optional, internal only — never shown on the public site)</span>
+          Email <span className="text-muted font-normal">(optional, internal only, never shown on the public site)</span>
         </label>
         <input
           type="email"
@@ -76,7 +76,7 @@ export default function TestimonialForm({ action, testimonial }: Props) {
 
       <div>
         <label className="block text-sm font-medium text-text mb-1.5">
-          Quick Summary <span className="text-muted font-normal">(optional, short internal note — not required for display)</span>
+          Quick Summary <span className="text-muted font-normal">(optional, short internal note, not required for display)</span>
         </label>
         <textarea
           name="quickSummary"

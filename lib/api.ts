@@ -1,6 +1,17 @@
 const API_BASE_URL = process.env.API_BASE_URL ?? "http://localhost:5081";
 const REVALIDATE_SECONDS = 60;
 
+/**
+ * Public base URL for uploaded files. Older uploads were saved as
+ * http://localhost:5081/uploads/... (the API built URLs from the internal host
+ * the Next.js server used, audit KD-005). In production those are rewritten
+ * to this public host so images load for visitors.
+ */
+const UPLOADS_PUBLIC_BASE_URL =
+  process.env.UPLOADS_PUBLIC_BASE_URL ??
+  (process.env.NODE_ENV === "production" ? "https://api.kamrandeveloper.com" : null);
+const LOCALHOST_UPLOADS = /https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\/uploads\//g;
+
 export interface FaqItem {
   question: string;
   answer: string;
@@ -46,6 +57,8 @@ export interface EngagementInfo {
   customHtml?: string | null;
 }
 
+export type ServiceGroupKey = "rescue" | "modernize" | "build";
+
 export interface Service {
   id: number;
   slug: string;
@@ -61,6 +74,9 @@ export interface Service {
   quickSummary?: string | null;
   faqs: FaqItem[];
   featured: boolean;
+  /** Offer group (older API responses may omit it → treat as "build"). */
+  group?: ServiceGroupKey;
+  status?: "draft" | "published";
   sortOrder: number;
   createdAt: string;
   updatedAt: string;
@@ -84,8 +100,12 @@ export interface Industry {
 
 export interface DemoInfo {
   url: string;
-  email: string;
-  password: string;
+  /** Only returned by admin (authenticated) endpoints, public API strips it. */
+  email?: string;
+  /** Only returned by admin (authenticated) endpoints, public API strips it. */
+  password?: string;
+  /** YouTube walkthrough, shown publicly instead of credentials. */
+  videoUrl?: string | null;
 }
 
 export interface CaseStudy {
@@ -108,6 +128,7 @@ export interface CaseStudy {
   demo?: DemoInfo | null;
   quickSummary?: string | null;
   faqs: FaqItem[];
+  status?: "draft" | "published";
   sortOrder: number;
   createdAt: string;
   updatedAt: string;
@@ -138,6 +159,7 @@ export interface Project {
   ogDescription?: string | null;
   twitterTitle?: string | null;
   twitterDescription?: string | null;
+  status?: "draft" | "published";
   sortOrder: number;
   createdAt: string;
   updatedAt: string;
@@ -176,7 +198,11 @@ async function apiFetch<T>(path: string): Promise<T | null> {
     throw new Error(`API request to ${path} failed with status ${res.status}`);
   }
 
-  return res.json() as Promise<T>;
+  let body = await res.text();
+  if (UPLOADS_PUBLIC_BASE_URL) {
+    body = body.replace(LOCALHOST_UPLOADS, `${UPLOADS_PUBLIC_BASE_URL.replace(/\/$/, "")}/uploads/`);
+  }
+  return JSON.parse(body) as T;
 }
 
 export async function getBlogPosts(): Promise<BlogPost[]> {

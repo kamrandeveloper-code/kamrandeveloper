@@ -236,7 +236,7 @@ export default function Footer() {
             <div>
               <h4 className="font-semibold text-text text-xs mb-3 uppercase tracking-widest">Tech Stack</h4>
               <div className="flex flex-wrap gap-2.5">
-                {/* .NET — special case */}
+                {/* .NET, special case */}
                 <span
                   title=".NET"
                   className="w-7 h-7 rounded-lg flex items-center justify-center bg-bg border border-border"

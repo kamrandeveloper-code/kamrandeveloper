@@ -1,11 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { getServices } from "@/lib/api";
-import { ServiceCard, FeaturedServiceCard } from "@/components/ServiceCard";
+import { ServiceCard, ServiceLinkCard } from "@/components/ServiceCard";
 import ContactCTAButton from "@/components/ContactCTAButton";
+import { groupLabel, groupOf, splitPrimaryServices } from "@/lib/service-groups";
 
 export default async function ServicesSection() {
   const services = await getServices();
+  const { primary, others } = splitPrimaryServices(services);
+  const showGroupLabels = new Set(primary.map(groupOf)).size > 1;
   return (
     <section className="pb-12 bg-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -55,26 +58,47 @@ export default async function ServicesSection() {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.slice(0, 6).map((service) =>
-            service.featured ? (
-              <FeaturedServiceCard key={service.slug} service={service} />
-            ) : (
-              <ServiceCard key={service.slug} service={service} />
-            )
-          )}
-        </div>
-
-        <div className="mt-14 flex flex-col sm:flex-row items-start sm:items-center gap-4">
+        {/* Three primary offers (audit KD-041): first service of each group. */}
+        <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p className="text-xs font-bold tracking-[0.2em] uppercase text-accent mb-2">Rescue. Modernize. Build.</p>
+            <h2 className="font-display font-bold text-2xl sm:text-3xl text-text">How I can help</h2>
+          </div>
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-[var(--color-accent-hover)] text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-accent/20"
+            className="self-start sm:self-auto shrink-0 inline-flex items-center gap-2 px-6 py-3 bg-accent hover:bg-[var(--color-accent-hover)] text-white font-semibold text-sm rounded-xl transition-all duration-200 shadow-lg shadow-accent/20"
           >
             See all services
-            <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
             </svg>
           </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {primary.map((service) => (
+            <div key={service.slug} className="flex flex-col">
+              {showGroupLabels && (
+                <span className="text-[11px] font-bold tracking-widest uppercase text-muted mb-2 pl-1">{groupLabel(service)}</span>
+              )}
+              <div className="flex-1 flex flex-col [&>div]:flex-1">
+                <ServiceCard service={service} />
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {others.length > 0 && (
+          <div className="mt-10">
+            <h3 className="text-sm font-semibold text-text mb-4">Also available</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {others.map((service) => (
+                <ServiceLinkCard key={service.slug} service={service} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="mt-10">
           <span className="text-muted text-sm">
             Not sure what you need?{" "}
             <ContactCTAButton className="text-accent hover:underline font-medium">

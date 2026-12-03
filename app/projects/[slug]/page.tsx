@@ -2,13 +2,14 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
-import { getProject, getProjects, getIndustries } from "@/lib/api";
+import { getCaseStudy, getProject, getProjects, getIndustries } from "@/lib/api";
 import { projectSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { BASE_URL, baseMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
 import FaqAccordion from "@/components/FaqAccordion";
 import ContactCTAButton from "@/components/ContactCTAButton";
-import CopyButton from "@/components/projects/CopyButton";
+import { getYouTubeEmbedUrl } from "@/lib/youtube";
+import ProjectCard from "@/components/projects/ProjectCard";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -66,8 +67,11 @@ export default async function ProjectPage({ params }: Props) {
   if (!project) notFound();
   project.faqs = project.faqs ?? [];
 
-  const allProjects = await getProjects();
+  const [allProjects, matchingCaseStudy] = await Promise.all([getProjects(), getCaseStudy(slug)]);
   const related = allProjects.filter((p) => p.slug !== slug).slice(0, 3);
+  // Only link to a case study that actually exists (audit KD-002: broken link → 404).
+  const caseStudyHref = matchingCaseStudy ? `/case-studies/${matchingCaseStudy.slug}` : "/case-studies";
+  const demoEmbedUrl = getYouTubeEmbedUrl(project.demo?.videoUrl);
   const color = industryColors[project.industry] ?? "var(--color-accent)";
 
   const industries = await getIndustries();
@@ -151,9 +155,9 @@ export default async function ProjectPage({ params }: Props) {
                 <span className="text-xs font-medium text-muted bg-surface border border-border px-3 py-1.5 rounded-full">
                   {project.category}
                 </span>
-                {project.demo && (
+                {demoEmbedUrl && (
                   <span className="text-xs font-bold uppercase tracking-wider text-accent bg-accent/10 border border-accent/25 px-3 py-1.5 rounded-full">
-                    Live Demo
+                    Video Demo
                   </span>
                 )}
               </div>
@@ -175,38 +179,22 @@ export default async function ProjectPage({ params }: Props) {
                 </div>
               )}
 
-              {project.demo && (
-                <div className="flex flex-col sm:flex-row sm:items-center gap-4 bg-accent/5 border border-accent/20 rounded-2xl p-5 mb-8">
-                  <div className="flex-1 min-w-0">
-                    <p className="text-xs font-bold tracking-widest uppercase text-accent mb-2.5">Try the Live Demo</p>
-                    <div className="flex flex-wrap gap-2.5">
-                      <div className="bg-bg border border-border rounded-lg px-3 py-2 flex items-center gap-2">
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-semibold text-muted uppercase tracking-wider mb-0.5">Email</p>
-                          <p className="text-text text-xs font-mono truncate">{project.demo.email}</p>
-                        </div>
-                        <CopyButton text={project.demo.email} />
-                      </div>
-                      <div className="bg-bg border border-border rounded-lg px-3 py-2 flex items-center gap-2">
-                        <div className="min-w-0">
-                          <p className="text-[10px] font-semibold text-muted uppercase tracking-wider mb-0.5">Password</p>
-                          <p className="text-text text-xs font-mono truncate">{project.demo.password}</p>
-                        </div>
-                        <CopyButton text={project.demo.password} />
-                      </div>
-                    </div>
+              {demoEmbedUrl && (
+                <div className="bg-accent/5 border border-accent/20 rounded-2xl p-4 sm:p-5 mb-8">
+                  <p className="text-xs font-bold tracking-widest uppercase text-accent mb-3">Watch the Demo</p>
+                  <div className="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+                    <iframe
+                      src={demoEmbedUrl}
+                      title={`${project.title} demo video`}
+                      loading="lazy"
+                      className="absolute inset-0 w-full h-full"
+                      allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
                   </div>
-                  <a
-                    href={project.demo.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="shrink-0 inline-flex items-center justify-center gap-2 px-5 py-3 bg-accent hover:bg-[var(--color-accent-hover)] text-white text-sm font-semibold rounded-xl transition-all duration-200"
-                  >
-                    Launch Demo
-                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
+                  <p className="text-muted text-xs mt-3">
+                    Want hands-on access to the demo? Ask via the contact form and I&apos;ll set up a private login.
+                  </p>
                 </div>
               )}
 
@@ -288,10 +276,10 @@ export default async function ProjectPage({ params }: Props) {
 
                 <div className="mt-6 pt-5 border-t border-border space-y-3">
                   <Link
-                    href={`/case-studies/${project.slug}`}
+                    href={caseStudyHref}
                     className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-accent hover:bg-[var(--color-accent-hover)] text-white text-sm font-semibold rounded-xl transition-all duration-200"
                   >
-                    Read Case Study
+                    {matchingCaseStudy ? "Read Case Study" : "View Case Studies"}
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>
@@ -324,48 +312,10 @@ export default async function ProjectPage({ params }: Props) {
                 View all →
               </Link>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {related.map((rel) => {
-                const relColor = industryColors[rel.industry] ?? "var(--color-accent)";
-                return (
-                  <Link
-                    key={rel.slug}
-                    href={`/projects/${rel.slug}`}
-                    className="group block bg-surface border border-border rounded-2xl overflow-hidden hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5 transition-all duration-300"
-                  >
-                    <div className="relative h-36 overflow-hidden bg-surface">
-                      <Image
-                        src={rel.image}
-                        alt={rel.title}
-                        fill
-                        className="object-cover object-top"
-                        sizes="(max-width: 640px) 100vw, 33vw"
-                      />
-                      <div className="absolute top-2.5 left-3 z-10">
-                        <span
-                          className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-sm"
-                          style={{ color: relColor, backgroundColor: `${relColor}30`, border: `1px solid ${relColor}60` }}
-                        >
-                          {rel.industry}
-                        </span>
-                      </div>
-                      <div className="absolute bottom-0 left-0 right-0 h-0.5" style={{ backgroundColor: relColor }} />
-                    </div>
-                    <div className="p-5">
-                      <h3 className="font-display font-semibold text-text text-sm mb-1.5 group-hover:text-accent transition-colors leading-snug">
-                        {rel.title}
-                      </h3>
-                      <p className="text-muted text-xs leading-relaxed line-clamp-2 mb-3">{rel.description}</p>
-                      <span className="inline-flex items-center gap-1 text-accent text-xs font-semibold group-hover:gap-1.5 transition-all">
-                        View project
-                        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                        </svg>
-                      </span>
-                    </div>
-                  </Link>
-                );
-              })}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {related.map((rel) => (
+                <ProjectCard key={rel.slug} project={rel} />
+              ))}
             </div>
           </div>
 

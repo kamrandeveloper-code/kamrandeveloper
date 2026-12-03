@@ -1,5 +1,5 @@
 // // ─────────────────────────────────────────────────────────────────────────────
-// // SkillsSection — inspired by the three reference layouts
+// // SkillsSection, inspired by the three reference layouts
 // // Layout: layered "LAYER 01/02" rows (image 3) + bento mosaic bottom (image 1)
 // // Extras: mastery bars (image 2) + stat callout card
 // // Color: inherits site dark-navy palette (bg, surface, border, accent, text, muted)
@@ -10,7 +10,7 @@
 //     label: "Layer 01",
 //     category: "Backend",
 //     description:
-//       "Building robust, high-throughput APIs and business logic with .NET Core and ASP.NET — architected for real POS, ERP, and SaaS workloads.",
+//       "Building robust, high-throughput APIs and business logic with .NET Core and ASP.NET, architected for real POS, ERP, and SaaS workloads.",
 //     mastery: 92,
 //     icon: (
 //       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
@@ -60,7 +60,7 @@
 //     label: "Layer 02",
 //     category: "Frontend",
 //     description:
-//       "Crafting fast, accessible UIs with Next.js and React. Typed end-to-end with TypeScript and styled with Tailwind — shipped with real users in mind.",
+//       "Crafting fast, accessible UIs with Next.js and React. Typed end-to-end with TypeScript and styled with Tailwind, shipped with real users in mind.",
 //     mastery: 88,
 //     icon: (
 //       <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
@@ -152,7 +152,7 @@
 // export default function SkillsSection() {
 //   return (
 //     <section className="py-28 bg-bg relative overflow-hidden">
-//       {/* Background grid — matches hero */}
+//       {/* Background grid, matches hero */}
 //       <div className="absolute inset-0 grid-pattern opacity-30" />
 //       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-px bg-gradient-to-r from-transparent via-accent/30 to-transparent" />
 
@@ -170,7 +170,7 @@
 //             </h2>
 //             <p className="text-muted text-base max-w-sm leading-relaxed lg:text-right">
 //               A focused toolkit forged from years of shipping real business
-//               software — POS, ERP, and modern web platforms.
+//               software, POS, ERP, and modern web platforms.
 //             </p>
 //           </div>
 //         </div>
@@ -254,7 +254,7 @@
 //         {/* ── Bottom bento: tools + stat card ── */}
 //         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-//           {/* Tools grid — 2×2 */}
+//           {/* Tools grid, 2×2 */}
 //           <div className="lg:col-span-2 grid grid-cols-2 gap-px bg-border/40 rounded-2xl border border-border/40 overflow-hidden">
 //             {tools.map((tool) => (
 //               <div
@@ -316,15 +316,15 @@
 //   );
 // }
 
-// SkillsSection.jsx — Full redesign with rich skill cards
-// SkillsSection.jsx — Full redesign with rich skill cards
+// SkillsSection.jsx, Full redesign with rich skill cards
+// SkillsSection.jsx, Full redesign with rich skill cards
 
 const layers = [
   {
     label: "Layer 01",
     category: "Backend",
     description:
-      "Building robust, high-throughput APIs and business logic with .NET Core and ASP.NET — architected for real POS, ERP, and SaaS workloads.",
+      "Building robust, high-throughput APIs and business logic with .NET Core and ASP.NET, architected for real POS, ERP, and SaaS workloads.",
     mastery: 92,
     accentColor: "#6366F1",
     icon: (
@@ -379,7 +379,7 @@ const layers = [
     label: "Layer 02",
     category: "Frontend",
     description:
-      "Crafting fast, accessible UIs with Next.js and React. Typed end-to-end with TypeScript and styled with Tailwind — shipped with real users in mind.",
+      "Crafting fast, accessible UIs with Next.js and React. Typed end-to-end with TypeScript and styled with Tailwind, shipped with real users in mind.",
     mastery: 88,
     accentColor: "#0D9488",
     icon: (
@@ -491,7 +491,7 @@ export default function SkillsSection() {
               What I <span className="text-accent">Build With</span>
             </h2> */}
             {/* <p className="text-muted text-base max-w-sm leading-relaxed lg:text-right">
-              I work across the full stack — .NET and SQL Server on the backend,
+              I work across the full stack: .NET and SQL Server on the backend,
               Next.js and React on the frontend. Five years of shipping software
               that real businesses rely on.
             </p> */}
@@ -505,7 +505,7 @@ export default function SkillsSection() {
               key={layer.label}
               className="rounded-2xl border border-border/50 bg-surface overflow-hidden"
             >
-              {/* Top strip — label + category title */}
+              {/* Top strip, label + category title */}
               <div className="flex items-center gap-4 px-7 pt-6 pb-0">
                 <span className="text-[10px] font-bold tracking-[0.2em] uppercase text-muted/40 font-mono border border-border/60 rounded px-2 py-0.5">
                   {layer.label}
@@ -545,7 +545,7 @@ export default function SkillsSection() {
                   </div>
                 </div>
 
-                {/* Right skill cards — 2×2 grid */}
+                {/* Right skill cards, 2×2 grid */}
                 <div className="grid grid-cols-2 divide-x divide-y divide-border/30">
                   {layer.skills.map((skill) => (
                     <div
@@ -565,7 +565,7 @@ export default function SkillsSection() {
                         {skill.name}
                       </p>
 
-                      {/* Summary — THIS was missing before */}
+                      {/* Summary, THIS was missing before */}
                       <p className="text-muted text-xs leading-relaxed mb-4">
                         {skill.summary}
                       </p>
@@ -592,7 +592,7 @@ export default function SkillsSection() {
         {/* ── Bottom bento: tools + stat card ── */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-          {/* Tools grid — 2×2 */}
+          {/* Tools grid, 2×2 */}
           <div className="lg:col-span-2 grid grid-cols-2 gap-px bg-border/40 rounded-2xl border border-border/40 overflow-hidden">
             {tools.map((tool) => (
               <div

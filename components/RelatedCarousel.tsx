@@ -2,12 +2,23 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { cardIcons, iconFor } from "@/components/ui/card-icons";
+import { NotchCard, NotchCardArrow, NotchCardHeader } from "@/components/ui/NotchCard";
 
 export interface CarouselItem {
   href: string;
   title: string;
   excerpt: string;
   tag?: string;
+  /** Optional custom badge icon; otherwise chosen from the link type + keywords. */
+  icon?: React.ReactNode;
+}
+
+function cardMeta(item: CarouselItem): { icon: React.ReactNode; label: string } {
+  if (item.href.startsWith("/blog")) return { icon: item.icon ?? cardIcons.article, label: "Read article" };
+  if (item.href.startsWith("/case-studies")) return { icon: item.icon ?? iconFor(item.tag, item.title), label: "Read case study" };
+  if (item.href.startsWith("/projects")) return { icon: item.icon ?? iconFor(item.tag, item.title), label: "View project" };
+  return { icon: item.icon ?? cardIcons.service, label: "Learn more" };
 }
 
 interface Props {
@@ -61,25 +72,20 @@ export default function RelatedCarousel({ heading, viewAllHref, viewAllLabel = "
 
       <div
         ref={scrollerRef}
-        className="flex gap-5 overflow-x-auto pb-2 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="flex gap-6 overflow-x-auto pt-2 pb-6 px-1 -mx-1 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
-        {items.map((item) => (
-          <Link
-            key={item.href}
-            href={item.href}
-            className="group snap-start shrink-0 w-[260px] sm:w-[320px] bg-surface border border-border rounded-2xl p-6 hover:border-accent/30 transition-all duration-300"
-          >
-            {item.tag && (
-              <span className="inline-block text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-accent/10 text-accent mb-3">
-                {item.tag}
-              </span>
-            )}
-            <h3 className="font-display font-bold text-text text-lg mb-2 group-hover:text-accent transition-colors duration-200 line-clamp-2">
-              {item.title}
-            </h3>
-            <p className="text-muted text-sm leading-relaxed line-clamp-3">{item.excerpt}</p>
-          </Link>
-        ))}
+        {items.map((item) => {
+          const meta = cardMeta(item);
+          return (
+            <div key={item.href} className="snap-start shrink-0 w-[285px] sm:w-[340px]">
+              <NotchCard icon={meta.icon}>
+                <NotchCardHeader title={item.title} href={item.href} eyebrow={item.tag} />
+                <p className="text-muted text-sm leading-relaxed line-clamp-3 mb-5 flex-1">{item.excerpt}</p>
+                <NotchCardArrow label={meta.label} />
+              </NotchCard>
+            </div>
+          );
+        })}
       </div>
     </section>
   );

@@ -29,7 +29,7 @@ export default function NotFound() {
         </h1>
         <p className="text-muted text-base sm:text-lg leading-relaxed mb-10 max-w-lg mx-auto">
           The page you&apos;re looking for doesn&apos;t exist or may have moved. I&apos;m {developer.name}, a custom
-          software developer — here&apos;s how to find your way back.
+          software developer, here&apos;s how to find your way back.
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3">

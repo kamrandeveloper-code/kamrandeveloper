@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 /**
  * Scrolls to the element matching the current URL hash once the page has
- * settled — native hash scrolling can land in the wrong place when the
+ * settled, native hash scrolling can land in the wrong place when the
  * article's images haven't finished loading yet and shift the layout.
  */
 export default function ScrollToHash() {

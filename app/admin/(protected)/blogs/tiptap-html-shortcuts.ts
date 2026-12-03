@@ -3,7 +3,7 @@ import { Extension, InputRule, markInputRule } from "@tiptap/core";
 const HEADING_LEVELS = [1, 2, 3, 4, 5, 6] as const;
 
 // Typing a literal tag like "<h1>Kamran</h1>" auto-converts the current
-// line into a real heading, keeping the inner text and dropping the tags —
+// line into a real heading, keeping the inner text and dropping the tags , 
 // no need to select the text and click the toolbar button.
 function headingInputRule(level: number) {
   return new InputRule({

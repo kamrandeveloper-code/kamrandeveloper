@@ -39,7 +39,7 @@ export default function RootLayout({
           Skip to main content
         </a>
 
-        {/* Google Analytics — loaded after page becomes interactive */}
+        {/* Google Analytics, loaded after page becomes interactive */}
         {gaMeasurementId && (
           <>
             <Script

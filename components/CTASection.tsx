@@ -35,7 +35,7 @@ export default function CTASection() {
               Whether you need a business management system, customer portal,
               internal dashboard, automation platform, or a completely custom
               web application, I'll build software around the way your business
-              already works—not force your business into someone else's system.
+              already works, not force your business into someone else's system.
             </p>
 
             <div className="mt-10 flex flex-wrap gap-4">

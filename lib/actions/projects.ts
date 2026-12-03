@@ -14,8 +14,9 @@ function buildDemo(formData: FormData) {
   const url = String(formData.get("demoUrl") ?? "").trim();
   const email = String(formData.get("demoEmail") ?? "").trim();
   const password = String(formData.get("demoPassword") ?? "").trim();
-  if (!url && !email && !password) return null;
-  return { url, email, password };
+  const videoUrl = String(formData.get("demoVideoUrl") ?? "").trim();
+  if (!url && !email && !password && !videoUrl) return null;
+  return { url, email, password, videoUrl: videoUrl || null };
 }
 
 async function buildPayload(formData: FormData) {
@@ -37,6 +38,7 @@ async function buildPayload(formData: FormData) {
     featured: formData.get("featured") === "on",
     blogPost: String(formData.get("blogPost") ?? ""),
     demo: buildDemo(formData),
+    status: formData.get("status") === "draft" ? "draft" : "published",
     quickSummary: quickSummary.length > 0 ? quickSummary : null,
     faqs: formDataToFaqs(formData),
     metaTitle: String(formData.get("metaTitle") ?? "").trim() || null,

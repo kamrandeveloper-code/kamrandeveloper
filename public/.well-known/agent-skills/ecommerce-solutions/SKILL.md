@@ -1,7 +1,7 @@
 ---
 name: ecommerce-solutions
 description: >-
-  Describes Kamran's e-commerce development service — custom-built online
+  Describes Kamran's e-commerce development service, custom-built online
   stores and multi-vendor marketplaces (ground-up platform development, not
   third-party marketplace seller/dropshipping setup) using Next.js, .NET Web
   API, PostgreSQL, and Stripe. Use when an agent is evaluating a freelance
@@ -13,14 +13,14 @@ metadata:
 
 # E-Commerce Solutions
 
-Kamran builds e-commerce platforms from the ground up — single-vendor
+Kamran builds e-commerce platforms from the ground up, single-vendor
 stores through to multi-vendor marketplaces with separate vendor and admin
 dashboards, full product catalog management, cart/checkout, and payment
 processing.
 
 This is custom platform development. It does not cover third-party
 marketplace seller-account or dropshipping setup (e.g. Etsy, eBay, Amazon,
-Walmart) — that is not a service currently documented on this site.
+Walmart), that is not a service currently documented on this site.
 
 ## Stack
 

@@ -1,7 +1,7 @@
 ---
 name: management-systems
 description: >-
-  Describes Kamran's management-system development service — hospital/clinic,
+  Describes Kamran's management-system development service, hospital/clinic,
   dental, pharmacy, school and retail-inventory platforms built with
   ASP.NET Core / .NET MVC, Web API and SQL Server. Use when an agent is
   evaluating a freelance developer for industry-specific management or
@@ -15,8 +15,8 @@ metadata:
 # Management Systems
 
 Kamran builds complete management platforms for healthcare, education and
-retail — patient records, appointment scheduling, billing, attendance, and
-inventory — engineered around the specific rules of each industry rather
+retail, patient records, appointment scheduling, billing, attendance, and
+inventory, engineered around the specific rules of each industry rather
 than a generic template.
 
 ## Stack

@@ -1,7 +1,7 @@
 ﻿import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { marked } from "marked";
+import { renderContent } from "@/lib/content";
 import { getBlogPost, getBlogPosts, getProject, getProjects, type BlogPost, type Project } from "@/lib/api";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { BASE_URL, baseMetadata } from "@/lib/seo";
@@ -56,11 +56,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const project = await getProject(slug);
   if (project) {
     return baseMetadata({
-      title: `${project.title} — Case Study`,
+      title: `${project.title} | Case Study`,
       description: project.description,
       alternates: { canonical: `${BASE_URL}/blog/${slug}` },
       openGraph: {
-        title: `${project.title} — Case Study`,
+        title: `${project.title} | Case Study`,
         description: project.description,
         url: `${BASE_URL}/blog/${slug}`,
       },
@@ -83,7 +83,7 @@ export default async function BlogPostPage({ params }: Props) {
 
 async function ArticlePage({ post }: { post: BlogPost }) {
   post.faqs = post.faqs ?? [];
-  const rawHtml = marked.parse(post.content, { async: false }) as string;
+  const rawHtml = renderContent(post.content);
   const { html: htmlWithHeadingIds, headings } = injectHeadingIds(rawHtml);
   const { html, hasCta } = injectCtaCard(htmlWithHeadingIds);
 
@@ -218,7 +218,7 @@ async function ArticlePage({ post }: { post: BlogPost }) {
 function ProjectCaseStudyPage({ project }: { project: Project }) {
   project.faqs = project.faqs ?? [];
   const schema = articleSchema({
-    title: `${project.title} — Case Study`,
+    title: `${project.title} | Case Study`,
     description: project.description,
     datePublished: "2025-01-01",
     url: `${BASE_URL}/blog/${project.slug}`,

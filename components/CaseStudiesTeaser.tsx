@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getCaseStudies } from "@/lib/api";
+import { CaseStudyCard } from "@/components/ContentCards";
 
 export default async function CaseStudiesTeaser() {
   const caseStudies = await getCaseStudies();
@@ -30,38 +31,9 @@ export default async function CaseStudiesTeaser() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((project) => (
-                 <article>
-            <Link
-              key={project.slug}
-              href={`/case-studies/${project.slug}`}
-              className="group block bg-surface border border-border rounded-2xl p-6 hover:border-accent/30 hover:shadow-lg hover:shadow-accent/5 transition-all "
-            >
-             <span className="inline-flex items-center rounded-full bg-accent/10 text-accent px-2.5 py-1 text-xs font-semibold">
-  {project.industry}
-</span>
-              <h3 className="font-display font-bold text-text text-lg mb-3 group-hover:text-accent transition-colors duration-200 leading-snug">
-                {project.title}
-              </h3>
-              <dl className="space-y-2 mb-4">
-                <div>
-                  <dt className="text-xs font-semibold text-muted uppercase tracking-wide">Problem: </dt>
-                  <dd className="text-muted text-sm">{project.problem}</dd>
-                </div>
-                <div>
-                  <dt className="text-xs font-semibold text-accent uppercase tracking-wide">Result: </dt>
-                  <dd className="text-muted text-sm">{project.result}</dd>
-                </div>
-              </dl>
-              <span className="text-accent font-medium text-sm inline-flex items-center gap-1">
-                Read case study
-                <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </span>
-            </Link>
-            </article>
+            <CaseStudyCard key={project.slug} caseStudy={project} detailed />
           ))}
         </div>
       </div>

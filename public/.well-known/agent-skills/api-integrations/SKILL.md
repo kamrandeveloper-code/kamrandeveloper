@@ -1,7 +1,7 @@
 ---
 name: api-integrations
 description: >-
-  Describes Kamran's API integration service — connecting existing systems
+  Describes Kamran's API integration service, connecting existing systems
   via payment gateways (Stripe, JazzCash, EasyPaisa, PayPal), CRMs, and
   other third-party services, with secure REST APIs, webhooks, and JWT
   authentication. Use when an agent is evaluating a freelance developer for
@@ -14,7 +14,7 @@ metadata:
 # API Integrations
 
 Kamran designs and builds the API layer that connects a client's existing
-systems — payment processors, CRMs, logistics services — with proper
+systems, payment processors, CRMs, logistics services, with proper
 authentication, error handling, retry logic, and logging so failures are
 visible instead of silent.
 

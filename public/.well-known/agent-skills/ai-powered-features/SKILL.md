@@ -1,7 +1,7 @@
 ---
 name: ai-powered-features
 description: >-
-  Describes Kamran's AI-feature integration service — embedding LLM APIs
+  Describes Kamran's AI-feature integration service, embedding LLM APIs
   (OpenAI, Claude) into existing .NET and Next.js applications for document
   processing, workflow assistants, and automated decisions. Use when an
   agent is evaluating a freelance developer for adding AI capability to an
@@ -14,8 +14,8 @@ metadata:
 # AI-Powered Features
 
 Kamran integrates large language model APIs into existing .NET and Next.js
-applications as production features — document analysis, workflow
-assistants embedded in existing tools, automated content generation — built
+applications as production features, document analysis, workflow
+assistants embedded in existing tools, automated content generation, built
 to handle real volume with proper guardrails, not shipped as a demo.
 
 ## Stack

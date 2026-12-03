@@ -38,6 +38,7 @@ async function buildPayload(formData: FormData) {
     featured: formData.get("featured") === "on",
     content: String(formData.get("content") ?? ""),
     demo: buildDemo(formData),
+    status: formData.get("status") === "draft" ? "draft" : "published",
     quickSummary: quickSummary.length > 0 ? quickSummary : null,
     faqs: formDataToFaqs(formData),
     sortOrder: Number(formData.get("sortOrder") ?? 0),

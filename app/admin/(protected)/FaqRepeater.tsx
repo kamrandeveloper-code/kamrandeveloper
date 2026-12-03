@@ -90,7 +90,7 @@ export default function FaqRepeater({ defaultValue = [] }: Props) {
       <label className="block text-sm font-medium text-text mb-1.5">
         FAQs{" "}
         <span className="text-muted font-normal">
-          (optional — shown as a FAQ accordion at the end of the page. Paste a whole block of Q&amp;A text into any field to auto-split it into separate FAQs)
+          (optional, shown as a FAQ accordion at the end of the page. Paste a whole block of Q&amp;A text into any field to auto-split it into separate FAQs)
         </span>
       </label>
 

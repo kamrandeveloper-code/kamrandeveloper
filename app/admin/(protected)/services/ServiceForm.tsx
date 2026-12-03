@@ -4,9 +4,11 @@ import { useActionState, useState } from "react";
 import type { Service } from "@/lib/api";
 import type { ActionState } from "@/lib/actions/services";
 import { processStepsToLines } from "@/lib/actions/shared";
+import { SERVICE_GROUPS } from "@/lib/service-groups";
 import FaqRepeater from "../FaqRepeater";
 import ListInput from "../ListInput";
 import RichTextEditor from "../blogs/RichTextEditor";
+import { StatusSelect } from "../StatusField";
 
 interface Props {
   action: (prevState: ActionState, formData: FormData) => Promise<ActionState>;
@@ -69,7 +71,7 @@ export default function ServiceForm({ action, service }: Props) {
 
       <div>
         <label className="block text-sm font-medium text-text mb-1.5">
-          Quick Summary <span className="text-muted font-normal">(optional — shown as a highlighted callout if filled in)</span>
+          Quick Summary <span className="text-muted font-normal">(optional, shown as a highlighted callout if filled in)</span>
         </label>
         <textarea
           name="quickSummary"
@@ -140,7 +142,7 @@ export default function ServiceForm({ action, service }: Props) {
         />
 
         <p className="mt-4 mb-1.5 text-xs text-muted">
-          Buttons <span className="font-normal">(optional — leave blank for the defaults. Primary with no URL opens the contact popup.)</span>
+          Buttons <span className="font-normal">(optional, leave blank for the defaults. Primary with no URL opens the contact popup.)</span>
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <input
@@ -170,7 +172,7 @@ export default function ServiceForm({ action, service }: Props) {
         </div>
 
         <label className="block mt-4 mb-1.5 text-xs text-muted">
-          Custom cards HTML <span className="font-normal">(optional — rendered in the sidebar under the Engagement card)</span>
+          Custom cards HTML <span className="font-normal">(optional, rendered in the sidebar under the Engagement card)</span>
         </label>
         <textarea
           name="engagementCustomHtml"
@@ -190,7 +192,21 @@ export default function ServiceForm({ action, service }: Props) {
 
       <FaqRepeater defaultValue={service?.faqs} />
 
-      <div className="flex items-center gap-6">
+      <div className="flex flex-wrap items-end gap-6">
+        <div>
+          <label htmlFor="group" className="block text-sm font-medium text-text mb-1.5">Group</label>
+          <select
+            id="group"
+            name="group"
+            defaultValue={service?.group ?? "build"}
+            className="px-3 py-2.5 bg-surface border border-border rounded-lg text-text text-sm focus:outline-none focus:border-accent"
+          >
+            {SERVICE_GROUPS.map((g) => (
+              <option key={g.key} value={g.key}>{g.label}</option>
+            ))}
+          </select>
+          <p className="text-xs text-muted mt-1">Lowest sort order in each group = homepage primary offer.</p>
+        </div>
         <label className="flex items-center gap-2 text-sm text-text">
           <input type="checkbox" name="featured" defaultChecked={service?.featured} className="rounded border-border" />
           Featured
@@ -205,6 +221,8 @@ export default function ServiceForm({ action, service }: Props) {
           />
         </div>
       </div>
+
+      <StatusSelect defaultValue={service?.status} />
 
       <button
         type="submit"

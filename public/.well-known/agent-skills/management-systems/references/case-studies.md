@@ -1,4 +1,4 @@
-# Management Systems — Case Studies
+# Management Systems, Case Studies
 
 Source of truth: https://www.kamrandeveloper.com/case-studies
 
@@ -19,7 +19,7 @@ Source of truth: https://www.kamrandeveloper.com/case-studies
 ## School Management System
 
 - Industry: Education
-- Problem: Manual academic administration — paper attendance,
+- Problem: Manual academic administration, paper attendance,
   spreadsheet-based fee tracking, no parent communication tools.
 - Solution: Centralized platform covering enrollment, daily attendance,
   grades and exams, fee plans with automated overdue alerts, timetables,

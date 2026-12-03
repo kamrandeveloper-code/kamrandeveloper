@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/api";
+import { BlogCard } from "@/components/ContentCards";
 
 export default async function BlogTeaser() {
   const blogPosts = await getBlogPosts();
@@ -36,80 +37,9 @@ export default async function BlogTeaser() {
           </Link>
         </div>
 
-        <div className="flex flex-col gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {recent.map((post) => (
-            <Link
-              key={post.slug}
-              href={`/blog/${post.slug}`}
-              className="group block bg-bg border border-border rounded-2xl p-6 hover:border-accent/30 transition-all duration-300"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                <div className="flex-1">
-                   <div className="flex items-center gap-3 mb-4">
-
-              <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${
-                  post.category === "Business"
-                    ? "bg-accent/10"
-                    : "bg-teal/10"
-              }`}>
-
-                {post.category === "Business" ? (
-                  <svg
-                    className="w-5 h-5 text-accent"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M4 7h16M4 12h10M4 17h7"
-                    />
-                  </svg>
-                ) : (
-                  <svg
-                    className="w-5 h-5 text-teal"
-                    fill="none"
-                    stroke="currentColor"
-                    viewBox="0 0 24 24"
-                  >
-                    <path
-                      strokeWidth={2}
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M9.75 17L15 12l-5.25-5"
-                    />
-                  </svg>
-                )}
-
-              </div>
-
-              <div>
-                <span className={`text-xs font-bold tracking-widest uppercase ${
-                  post.category === "Business"
-                    ? "text-accent"
-                    : "text-teal"
-                }`}>
-                  {post.category}
-                </span>
-
-                <p className="text-xs text-muted mt-1">
-                  {post.date}
-                </p>
-              </div>
-
-            </div>
-                  <h3 className="font-display font-bold text-text text-xl mb-2 group-hover:text-accent transition-colors duration-200">
-                    {post.title}
-                  </h3>
-                  <p className="text-muted text-sm leading-relaxed">{post.excerpt}</p>
-                </div>
-                <svg className="w-5 h-5 text-muted group-hover:text-accent group-hover:translate-x-1 transition-all duration-200 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
-            </Link>
+            <BlogCard key={post.slug} post={post} />
           ))}
         </div>
       </div>

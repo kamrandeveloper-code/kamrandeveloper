@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { getBlogPosts, getCaseStudies } from "@/lib/api";
 import { baseMetadata, BASE_URL, buildAlternates } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
+import { BlogCard, CaseStudyCard } from "@/components/ContentCards";
 
 export const metadata: Metadata = baseMetadata({
   title: "Blog",
@@ -10,7 +10,7 @@ export const metadata: Metadata = baseMetadata({
     "Articles on custom software development, business automation, and technical guides. For business owners and developers.",
   alternates: buildAlternates("/blog"),
   openGraph: {
-    title: "Blog — Kamran Custom Software Developer",
+    title: "Blog | Kamran Developer",
     description:
       "Business software articles and technical guides. When to replace Excel, custom vs SaaS, ASP.NET Core architecture.",
     url: `${BASE_URL}/blog`,
@@ -50,42 +50,9 @@ export default async function BlogPage() {
             <h2 className="font-display font-semibold text-xs text-muted uppercase tracking-widest mb-6">
               For Business Owners
             </h2>
-            <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {businessPosts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="block bg-surface border border-border rounded-2xl p-6 hover:border-accent/40 transition-all duration-300 group"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-accent/10 text-accent">
-                          Business
-                        </span>
-                        <span className="text-muted text-xs">{post.date}</span>
-                      </div>
-                      <h3 className="font-display font-bold text-text text-xl mb-2 group-hover:text-accent transition-colors duration-200">
-                        {post.title}
-                      </h3>
-                      <p className="text-muted text-sm leading-relaxed mb-3">{post.excerpt}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {post.tags.slice(0, 3).map((tag) => (
-                          <span key={tag} className="text-[10px] font-medium uppercase px-2 py-0.5 bg-bg border border-border rounded-full text-muted/60">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <span className="text-accent font-medium text-sm inline-flex items-center gap-1 flex-shrink-0">
-                      Read
-                      <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"   aria-hidden="true"
-  focusable="false" >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
+                <BlogCard key={post.slug} post={post} />
               ))}
             </div>
           </div>
@@ -97,42 +64,9 @@ export default async function BlogPage() {
             <h2 className="font-display font-semibold text-xs text-muted uppercase tracking-widest mb-6">
               Technical Guides
             </h2>
-            <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {technicalPosts.map((post) => (
-                <Link
-                  key={post.slug}
-                  href={`/blog/${post.slug}`}
-                  className="block bg-surface border border-border rounded-2xl p-6 hover:border-accent/40 transition-all duration-300 group"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-teal/10 text-teal">
-                          Technical
-                        </span>
-                        <span className="text-muted text-xs">{post.date}</span>
-                      </div>
-                      <h3 className="font-display font-bold text-text text-xl mb-2 group-hover:text-accent transition-colors duration-200">
-                        {post.title}
-                      </h3>
-                      <p className="text-muted text-sm leading-relaxed mb-3">{post.excerpt}</p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {post.tags.slice(0, 3).map((tag) => (
-                          <span key={tag} className="text-[10px] font-medium uppercase px-2 py-0.5 bg-bg border border-border rounded-full text-muted/60">
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <span className="text-accent font-medium text-sm inline-flex items-center gap-1 flex-shrink-0">
-                      Read
-                      <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"   aria-hidden="true"
-  focusable="false"  >
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
+                <BlogCard key={post.slug} post={post} />
               ))}
             </div>
           </div>
@@ -144,41 +78,9 @@ export default async function BlogPage() {
             <h2 className="font-display font-semibold text-xs text-muted uppercase tracking-widest mb-6">
               Project Case Studies
             </h2>
-            <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {caseStudies.map((caseStudy) => (
-                <Link
-                  key={caseStudy.slug}
-                  href={`/case-studies/${caseStudy.slug}`}
-                  className="block bg-surface border border-border rounded-2xl p-6 hover:border-accent/40 transition-all duration-300 group"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="text-xs font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-teal/10 text-teal">
-                          {caseStudy.industry}
-                        </span>
-                        <span className="text-muted text-xs">Case Study</span>
-                      </div>
-                      <h3 className="font-display font-bold text-text text-xl mb-2 group-hover:text-accent transition-colors duration-200">
-                        {caseStudy.title}
-                      </h3>
-                      <p className="text-muted text-sm leading-relaxed mb-3">{caseStudy.description}</p>
-                      <div className="flex flex-wrap gap-2">
-                        {caseStudy.tech.slice(0, 3).map((tech) => (
-                          <span key={tech} className="px-2.5 py-1 bg-bg border border-border rounded-md text-muted text-xs">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                    <span className="text-accent font-medium text-sm inline-flex items-center gap-1 flex-shrink-0">
-                      Read Case Study
-                      <svg className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </span>
-                  </div>
-                </Link>
+                <CaseStudyCard key={caseStudy.slug} caseStudy={caseStudy} />
               ))}
             </div>
           </div>

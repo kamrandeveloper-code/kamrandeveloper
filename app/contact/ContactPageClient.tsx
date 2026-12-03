@@ -33,7 +33,7 @@ export default function ContactPageClient() {
                   </h1>
                   <p className="text-muted text-lg leading-relaxed mb-8">
                     Tell me about your business, your challenges, and what you want to build.
-                    I&apos;ll recommend the best solution — no jargon, no sales pitch.
+                    I&apos;ll recommend the best solution, no jargon, no sales pitch.
                   </p>
                   <button
                     onClick={openPopup}
@@ -79,7 +79,7 @@ export default function ContactPageClient() {
                         <p className="font-semibold text-text group-hover:text-[#25D366] transition-colors text-sm">
                           WhatsApp
                         </p>
-                        <p className="text-muted text-xs mt-0.5">Fastest — usually replies within hours</p>
+                        <p className="text-muted text-xs mt-0.5">Fastest, usually replies within hours</p>
                       </div>
                       <span className="text-[11px] font-bold text-[#25D366] bg-[#25D366]/10 px-2.5 py-1 rounded-full shrink-0">
                         Recommended
@@ -165,7 +165,7 @@ export default function ContactPageClient() {
                         },
                         {
                           label: "Current situation",
-                          detail: "What you're using now — spreadsheets, manual work, existing tools",
+                          detail: "What you're using now: spreadsheets, manual work, existing tools",
                         },
                         {
                           label: "Scale",
@@ -224,7 +224,7 @@ export default function ContactPageClient() {
                   <h2 className="font-display font-bold text-2xl sm:text-3xl text-white mb-2">
                     Let&apos;s build something great together.
                   </h2>
-                  <p className="text-white/70 text-sm mb-6">Pick a channel above and send a message — I&apos;ll take it from there.</p>
+                  <p className="text-white/70 text-sm mb-6">Pick a channel above and send a message, I&apos;ll take it from there.</p>
                   <button
                     onClick={openPopup}
                     className="inline-flex items-center gap-2 px-7 py-3.5 bg-white hover:bg-white/90 text-accent font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-black/10 text-sm"
@@ -320,7 +320,7 @@ function ContactIllustration() {
       <circle cx="130" cy="124" r="2.5" fill="currentColor" fillOpacity="0.12" />
       <circle cx="138" cy="124" r="2.5" fill="currentColor" fillOpacity="0.10" />
 
-      {/* Chat bubble — incoming (top right) */}
+      {/* Chat bubble, incoming (top right) */}
       <rect x="268" y="72" width="128" height="54" rx="14" fill="var(--color-accent)" fillOpacity="0.10" />
       <rect x="268" y="72" width="128" height="54" rx="14" stroke="var(--color-accent)" strokeWidth="1.5" strokeOpacity="0.2" />
       {/* Bubble lines */}
@@ -333,26 +333,26 @@ function ContactIllustration() {
       <rect x="314" y="196" width="66" height="50" rx="10" fill="var(--color-accent)" fillOpacity="0.08" stroke="var(--color-accent)" strokeWidth="1.5" strokeOpacity="0.18" />
       <path d="M314 208 L347 228 L380 208" stroke="var(--color-accent)" strokeWidth="1.5" strokeOpacity="0.35" strokeLinecap="round" strokeLinejoin="round" />
 
-      {/* Chat bubble — outgoing (left side) */}
+      {/* Chat bubble, outgoing (left side) */}
       <rect x="24" y="60" width="110" height="52" rx="14" fill="currentColor" fillOpacity="0.05" />
       <rect x="24" y="60" width="110" height="52" rx="14" stroke="currentColor" strokeWidth="1.5" strokeOpacity="0.10" />
       <rect x="38" y="77" width="60" height="4.5" rx="2.25" fill="currentColor" fillOpacity="0.14" />
       <rect x="38" y="89" width="44" height="4.5" rx="2.25" fill="currentColor" fillOpacity="0.10" />
       <path d="M124 112 L136 126 L112 112" fill="currentColor" fillOpacity="0.05" />
 
-      {/* Floating dots — top right cluster */}
+      {/* Floating dots, top right cluster */}
       <circle cx="254" cy="56" r="5" fill="var(--color-accent)" fillOpacity="0.45" />
       <circle cx="270" cy="66" r="3.5" fill="var(--color-accent)" fillOpacity="0.28" />
       <circle cx="242" cy="70" r="3" fill="var(--color-accent)" fillOpacity="0.18" />
 
-      {/* Floating dots — left cluster */}
+      {/* Floating dots, left cluster */}
       <circle cx="36" cy="170" r="3.5" fill="currentColor" fillOpacity="0.08" />
       <circle cx="48" cy="183" r="2.5" fill="currentColor" fillOpacity="0.06" />
 
-      {/* Star sparkle — top right */}
+      {/* Star sparkle, top right */}
       <path d="M386 88 L388 82 L390 88 L396 90 L390 92 L388 98 L386 92 L380 90 Z" fill="var(--color-accent)" fillOpacity="0.35" />
 
-      {/* Star sparkle — bottom left */}
+      {/* Star sparkle, bottom left */}
       <path d="M22 222 L23.5 217 L25 222 L30 223.5 L25 225 L23.5 230 L22 225 L17 223.5 Z" fill="currentColor" fillOpacity="0.10" />
 
       {/* Horizontal rule decorative line */}

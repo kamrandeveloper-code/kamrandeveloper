@@ -6,6 +6,7 @@ import { getCaseStudies, getCaseStudy, getIndustries } from "@/lib/api";
 import { articleSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { BASE_URL, baseMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
+import { renderContent } from "@/lib/content";
 import AboutMeCard from "@/components/AboutMeCard";
 import RelatedCarousel from "@/components/RelatedCarousel";
 import FaqAccordion from "@/components/FaqAccordion";
@@ -25,11 +26,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const caseStudy = await getCaseStudy(slug);
   if (!caseStudy) return {};
   return baseMetadata({
-    title: `${caseStudy.title} — Case Study`,
+    title: `${caseStudy.title} | Case Study`,
     description: `How ${caseStudy.problem} was solved with custom software. ${caseStudy.result}`,
     alternates: { canonical: `${BASE_URL}/case-studies/${slug}` },
     openGraph: {
-      title: `${caseStudy.title} — Case Study | Kamran`,
+      title: `${caseStudy.title} | Case Study`,
       description: caseStudy.description,
       url: `${BASE_URL}/case-studies/${slug}`,
     },
@@ -43,7 +44,7 @@ export default async function CaseStudyPage({ params }: Props) {
   project.faqs = project.faqs ?? [];
 
   const schema = articleSchema({
-    title: `${project.title} — Case Study`,
+    title: `${project.title} | Case Study`,
     description: project.description,
     datePublished: "2025-01-01",
     url: `${BASE_URL}/case-studies/${project.slug}`,
@@ -178,7 +179,7 @@ export default async function CaseStudyPage({ params }: Props) {
           {/* Full case study content */}
           <div className="mb-10">
             <h2 className="font-display font-bold text-2xl text-text mb-6">Technical Deep Dive</h2>
-            <div className="article-content" dangerouslySetInnerHTML={{ __html: project.content }} />
+            <div className="article-content" dangerouslySetInnerHTML={{ __html: renderContent(project.content) }} />
           </div>
 
           {/* Technologies */}

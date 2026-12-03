@@ -3,7 +3,7 @@ import { adminFetch } from "@/lib/admin-auth";
 /**
  * Resolves the image URL for a form submission: uploads a new file if one was
  * provided, otherwise falls back to the existing URL hidden field. Server-only
- * — must not be imported from client components.
+ *, must not be imported from client components.
  */
 export async function resolveImageUrl(
   formData: FormData,

@@ -1,4 +1,4 @@
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kamrandev.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kamrandeveloper.com";
 
 export function personSchema() {
   return {
@@ -68,10 +68,10 @@ export function websiteSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Kamran — Custom Software Developer",
+    name: "Kamran Developer",
     url: SITE_URL,
     description:
-      "Custom software development services — management systems, business software, API integrations, and web applications.",
+      "Custom software development services: management systems, business software, API integrations, and web applications.",
   };
 }
 
@@ -79,7 +79,7 @@ export function organizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "Kamran — Custom Software Developer",
+    name: "Kamran Developer",
     url: SITE_URL,
     logo: `${SITE_URL}/logo.png`,
     sameAs: [
@@ -174,7 +174,7 @@ export function articleSchema(article: {
     author: { "@type": "Person", name: "Kamran", url: SITE_URL },
     publisher: {
       "@type": "Organization",
-      name: "Kamran — Custom Software Developer",
+      name: "Kamran Developer",
       logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` },
     },
   };
@@ -187,7 +187,7 @@ export function testimonialsSchema(testimonials: { name: string; text: string }[
       "@type": "Review",
       author: { "@type": "Person", name: t.name },
       reviewBody: t.text,
-      itemReviewed: { "@type": "Organization", name: "Kamran — Custom Software Developer" },
+      itemReviewed: { "@type": "Organization", name: "Kamran Developer" },
     })),
   };
 }

@@ -37,6 +37,8 @@ function buildPayload(formData: FormData) {
     quickSummary: String(formData.get("quickSummary") ?? "").trim() || null,
     faqs: formDataToFaqs(formData),
     featured: formData.get("featured") === "on",
+    group: String(formData.get("group") ?? "build"),
+    status: formData.get("status") === "draft" ? "draft" : "published",
     sortOrder: Number(formData.get("sortOrder") ?? 0),
   };
 }

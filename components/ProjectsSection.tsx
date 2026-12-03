@@ -2,8 +2,8 @@
 
 import { useRef, useState, useEffect, useCallback } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import type { Project } from "@/lib/api";
+import ProjectCard from "@/components/projects/ProjectCard";
 
 export default function ProjectsSection({ projects }: { projects: Project[] }) {
   const trackRef = useRef<HTMLDivElement>(null);
@@ -11,8 +11,9 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
   const drag = useRef({ active: false, moved: false, startX: 0, scrollLeft: 0, pointerId: 0 });
   const DRAG_THRESHOLD = 6;
 
-  const VISIBLE = 2;
-  const totalStops = projects.length - VISIBLE + 1;
+  // How many cards fit side by side right now (1 on phones, 2 on tablets, 3 on desktop).
+  const [visible, setVisible] = useState(1);
+  const totalStops = Math.max(1, projects.length - visible + 1);
 
   const cardWidth = useCallback(() => {
     const el = trackRef.current;
@@ -35,8 +36,17 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
       if (!cw) return;
       setActiveIndex(Math.max(0, Math.min(Math.round(el.scrollLeft / cw), totalStops - 1)));
     };
+    const onResize = () => {
+      const cw = cardWidth();
+      if (cw) setVisible(Math.max(1, Math.round((el.clientWidth + 24) / cw)));
+    };
+    onResize();
     el.addEventListener("scroll", onScroll, { passive: true });
-    return () => el.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onResize);
+    return () => {
+      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onResize);
+    };
   }, [cardWidth, totalStops]);
 
   function onPointerDown(e: React.PointerEvent) {
@@ -81,7 +91,7 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
             </h2>
           </div>
           <p className="text-muted text-base max-w-xs leading-relaxed">
-            Real systems for real businesses — each one solving a specific operational problem.
+            Real systems for real businesses, each one solving a specific operational problem.
           </p>
         </div>
 
@@ -92,7 +102,7 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerLeave={onPointerUp}
-          className="flex gap-6 overflow-x-auto select-none cursor-grab pb-2 "
+          className="flex gap-6 overflow-x-auto select-none cursor-grab pt-2 pb-4"
           style={{
             scrollbarWidth: "none",
             WebkitOverflowScrolling: "touch",
@@ -102,7 +112,7 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
           {projects.map((project) => (
             <div
               key={project.id}
-              className="flex-shrink-0 w-[85%] sm:w-[calc(50%-12px)]"
+              className="flex-shrink-0 w-[85%] sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] flex"
               style={{ scrollSnapAlign: "start" }}
             >
               <ProjectCard project={project} />
@@ -159,33 +169,5 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
         </div>
       </div>
     </section>
-  );
-}
-
-/* ── Card ────────────────────────────────────── */
-function ProjectCard({ project }: { project: Project }) {
-  return (
-    <Link
-      href={`/projects/${project.slug}`}
-      className="relative bg-bg border border-border rounded-2xl overflow-hidden hover:border-accent/40 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300 flex flex-col group aspect-[4/3]"
-    >
-      {/* Screenshot — 90% of card */}
-      <div className="relative flex-[9] overflow-hidden bg-surface">
-        <Image
-          src={project.image}
-          alt={project.title}
-          fill
-          className="object-cover object-top"
-          sizes="(max-width: 640px) 85vw, 50vw"
-        />
-      </div>
-
-      {/* Title — remaining 10% */}
-      <div className="flex-[1] flex items-center px-5">
-        <h3 className="font-display font-bold text-text text-base group-hover:text-accent transition-colors duration-200 leading-snug truncate">
-          {project.title}
-        </h3>
-      </div>
-    </Link>
   );
 }

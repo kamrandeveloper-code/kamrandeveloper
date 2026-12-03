@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: industry.description,
     alternates: { canonical: `${BASE_URL}/industry/${slug}` },
     openGraph: {
-      title: `${industry.title} — Kamran`,
+      title: `${industry.title} | Kamran Developer`,
       description: industry.tagline,
       url: `${BASE_URL}/industry/${slug}`,
     },

@@ -6,7 +6,7 @@ export const metadata: Metadata = baseMetadata({
   description: "Get in touch to discuss your custom software project. Available for freelance work.",
   ...buildAlternates("/contact"),
   openGraph: {
-    title: "Contact Kamran — Custom Software Developer",
+    title: "Contact Kamran | Custom Software Developer",
     description: "Discuss your project requirements. Available for freelance work.",
     url: `${BASE_URL}/contact`,
   },

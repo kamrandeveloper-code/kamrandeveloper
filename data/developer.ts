@@ -4,7 +4,7 @@ export const developer = {
   tagline:
     "I build management systems, business software, API integrations, automation tools, and modern web applications that help organizations save time and operate more efficiently.",
   email: "info@kamrandeveloper.com",
-  phone: "+9220867157",
+  phone: "+923220867157",
   location: "Pasrur, Sialkot, Pakistan 51480",
   available: true,
   bio: "I help businesses replace spreadsheets, manual processes and disconnected tools with custom software solutions that improve efficiency and support growth. Specializing in healthcare software, business automation, management systems, API integrations, and e-commerce platforms.",

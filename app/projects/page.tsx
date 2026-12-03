@@ -1,18 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
 import { getProjects } from "@/lib/api";
 import { baseMetadata, BASE_URL, buildAlternates } from "@/lib/seo";
 import { breadcrumbSchema } from "@/lib/schema";
 import ContactCTAButton from "@/components/ContactCTAButton";
+import ProjectCard from "@/components/projects/ProjectCard";
+import { getYouTubeId } from "@/lib/youtube";
 
 export const metadata: Metadata = baseMetadata({
   title: "Projects",
   description:
-    "Custom business software projects — dental clinic management, POS systems, school management, multi-vendor marketplaces, and retail inventory systems.",
+    "Custom business software projects: dental clinic management, POS systems, school management, multi-vendor marketplaces, and retail inventory systems.",
   alternates: buildAlternates("/projects"),
   openGraph: {
-    title: "Projects — Kamran Custom Software Developer",
+    title: "Projects | Kamran Developer",
     description:
       "Business software built for real clients. Management systems, POS, school management, and e-commerce platforms.",
     url: `${BASE_URL}/projects`,
@@ -48,7 +49,7 @@ export default async function ProjectsPage() {
               <span className="text-accent">real businesses</span>
             </h1>
             <p className="text-muted text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
-              Every project here solved a specific operational problem — not a demo, not a side project.
+              Every project here solved a specific operational problem, not a demo, not a side project.
               Real clients, real workflows, real results.
             </p>
 
@@ -57,7 +58,7 @@ export default async function ProjectsPage() {
               {[
                 { value: `${projects.length}`, label: "Projects shipped" },
                 { value: `${industries.length}`, label: "Industries" },
-                { value: `${projects.filter((p) => p.demo).length}`, label: "Live demos" },
+                { value: `${projects.filter((p) => getYouTubeId(p.demo?.videoUrl)).length}`, label: "Demo videos" },
               ].map((stat) => (
                 <div key={stat.label}>
                   <p className="font-display font-bold text-2xl text-text">{stat.value}</p>
@@ -91,85 +92,10 @@ export default async function ProjectsPage() {
         </div>
 
         {/* ── Projects Grid ── */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
-          {projects.map((project) => {
-            const color = industryColors[project.industry] ?? "var(--color-accent)";
-            return (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group block bg-surface border border-border rounded-2xl overflow-hidden hover:border-accent/30 hover:shadow-xl hover:shadow-accent/5 transition-all duration-300"
-              >
-                {/* Screenshot area */}
-                <div className="relative h-48 overflow-hidden bg-surface">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover object-top"
-                    sizes="(max-width: 768px) 100vw, 50vw"
-                  />
-                  <div className="absolute top-3 left-4 z-10">
-                    <span
-                      className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full backdrop-blur-sm"
-                      style={{ color, backgroundColor: `${color}30`, border: `1px solid ${color}60` }}
-                    >
-                      {project.industry}
-                    </span>
-                  </div>
-                  {project.demo && (
-                    <span className="absolute top-3 right-4 z-10 text-[10px] font-bold uppercase tracking-wider text-muted border border-border rounded-full px-2 py-0.5 bg-surface/80 backdrop-blur-sm">
-                      Demo available
-                    </span>
-                  )}
-                  <div className="absolute bottom-0 left-0 right-0 h-0.5" style={{ backgroundColor: color }} />
-                </div>
-
-                <div className="p-6">
-                  <span className="text-[10px] font-bold tracking-widest uppercase text-muted mb-2 block">
-                    {project.category}
-                  </span>
-                  <h2 className="font-display font-bold text-text text-xl mb-2 group-hover:text-accent transition-colors duration-200 leading-snug">
-                    {project.title}
-                  </h2>
-                  <p className="text-muted text-sm leading-relaxed mb-4 line-clamp-2">
-                    {project.description}
-                  </p>
-
-                  {/* Quick summary highlight */}
-                  {project.quickSummary && (
-                    <div className="flex items-start gap-2 mb-5 p-3 rounded-xl bg-bg border border-border/60">
-                      <svg className="w-4 h-4 text-accent shrink-0 mt-0.5" fill="none" stroke="currentColor" strokeWidth={2.5} viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
-                      </svg>
-                      <p className="text-muted text-xs leading-relaxed">{project.quickSummary}</p>
-                    </div>
-                  )}
-
-                  <div className="flex items-center justify-between">
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tech.slice(0, 3).map((t) => (
-                        <span key={t} className="text-[10px] font-medium px-2 py-0.5 bg-bg border border-border rounded-full text-muted">
-                          {t}
-                        </span>
-                      ))}
-                      {project.tech.length > 3 && (
-                        <span className="text-[10px] font-medium px-2 py-0.5 bg-bg border border-border rounded-full text-muted">
-                          +{project.tech.length - 3}
-                        </span>
-                      )}
-                    </div>
-                    <span className="inline-flex items-center gap-1 text-accent font-semibold text-sm group-hover:gap-2 transition-all duration-200 shrink-0 ml-3">
-                      Details
-                      <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                      </svg>
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+          {projects.map((project) => (
+            <ProjectCard key={project.slug} project={project} headingLevel="h2" />
+          ))}
         </div>
 
         {/* ── CTA ── */}
@@ -272,13 +198,13 @@ function ProjectsIllustration() {
       <rect x="192" y="260" width="36" height="14" rx="4" fill="currentColor" fillOpacity="0.08" />
       <rect x="172" y="272" width="76" height="8" rx="4" fill="currentColor" fillOpacity="0.06" />
 
-      {/* Floating card — top right */}
+      {/* Floating card, top right */}
       <rect x="330" y="48" width="80" height="52" rx="10" fill="var(--color-surface)" stroke="var(--color-accent)" strokeOpacity="0.25" strokeWidth="1.5" />
       <rect x="338" y="58" width="24" height="7" rx="3.5" fill="var(--color-accent)" fillOpacity="0.5" />
       <rect x="338" y="70" width="56" height="4" rx="2" fill="currentColor" fillOpacity="0.14" />
       <rect x="338" y="80" width="44" height="4" rx="2" fill="currentColor" fillOpacity="0.10" />
 
-      {/* Floating card — bottom left */}
+      {/* Floating card, bottom left */}
       <rect x="10" y="248" width="88" height="56" rx="10" fill="var(--color-surface)" stroke="currentColor" strokeOpacity="0.10" strokeWidth="1.5" />
       <rect x="18" y="258" width="32" height="6" rx="3" fill="currentColor" fillOpacity="0.15" />
       <rect x="18" y="272" width="64" height="4" rx="2" fill="currentColor" fillOpacity="0.10" />
@@ -292,9 +218,9 @@ function ProjectsIllustration() {
       <circle cx="40" cy="160" r="3.5" fill="currentColor" fillOpacity="0.08" />
       <circle cx="52" cy="174" r="2.5" fill="currentColor" fillOpacity="0.06" />
 
-      {/* Sparkle — top left */}
+      {/* Sparkle, top left */}
       <path d="M24 80 L26 74 L28 80 L34 82 L28 84 L26 90 L24 84 L18 82 Z" fill="var(--color-accent)" fillOpacity="0.3" />
-      {/* Sparkle — bottom right */}
+      {/* Sparkle, bottom right */}
       <path d="M396 268 L397.5 263 L399 268 L404 269.5 L399 271 L397.5 276 L396 271 L391 269.5 Z" fill="currentColor" fillOpacity="0.12" />
     </svg>
   );

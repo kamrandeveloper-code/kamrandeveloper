@@ -4,6 +4,7 @@ import type { CaseStudy } from "@/lib/api";
 import { deleteCaseStudy } from "@/lib/actions/case-studies";
 import { paginate } from "@/lib/pagination";
 import Pagination from "@/components/admin/Pagination";
+import { DraftBadge } from "../StatusField";
 
 interface Props {
   searchParams: Promise<{ page?: string }>;
@@ -11,7 +12,7 @@ interface Props {
 
 export default async function AdminCaseStudiesPage({ searchParams }: Props) {
   const { page } = await searchParams;
-  const res = await adminFetch("/api/casestudies");
+  const res = await adminFetch("/api/casestudies?includeDrafts=true");
   const allCaseStudies: CaseStudy[] = res.ok ? await res.json() : [];
   const { pageItems: caseStudies, currentPage, totalPages } = paginate(allCaseStudies, Number(page));
 
@@ -44,7 +45,7 @@ export default async function AdminCaseStudiesPage({ searchParams }: Props) {
             <tbody>
               {caseStudies.map((cs) => (
                 <tr key={cs.id} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 text-text font-medium">{cs.title}</td>
+                  <td className="px-5 py-3 text-text font-medium">{cs.title}<DraftBadge status={cs.status} /></td>
                   <td className="px-5 py-3 text-muted">{cs.industry}</td>
                   <td className="px-5 py-3 text-muted">{cs.featured ? "Yes" : "No"}</td>
                   <td className="px-5 py-3 text-right whitespace-nowrap">

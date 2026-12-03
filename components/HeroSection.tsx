@@ -245,12 +245,12 @@ export default function HeroSection() {
          
           </div>
 
-          {/* Right column — profile image */}
+          {/* Right column, profile image */}
           <div className="hidden lg:flex items-center justify-end">
             <div className="relative w-full overflow-hidden">
               <Image
                 src="/custom-software-developer.webp"
-                alt="Custom Software Developer Kamran — Building Software for Industries Where Getting It Wrong is Expensive."
+                alt="Custom Software Developer Kamran: Building Software for Industries Where Getting It Wrong is Expensive."
                 width={420}
                 height={600}
                 className="object-cover object-top w-full rounded-lg shadow-lg shadow-accent/20"

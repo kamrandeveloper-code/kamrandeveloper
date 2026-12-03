@@ -21,7 +21,7 @@ export default function AboutSection() {
             </p>
             <p className="text-muted text-base leading-relaxed mb-8">
               Based in Pakistan, I work with businesses locally and internationally. Every project
-              starts with understanding your workflow — not with fitting your business into a template.
+              starts with understanding your workflow, not with fitting your business into a template.
             </p>
             <Link
               href="/about"

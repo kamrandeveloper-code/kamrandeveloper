@@ -4,6 +4,7 @@ import type { Project } from "@/lib/api";
 import { deleteProject } from "@/lib/actions/projects";
 import { paginate } from "@/lib/pagination";
 import Pagination from "@/components/admin/Pagination";
+import { DraftBadge } from "../StatusField";
 
 interface Props {
   searchParams: Promise<{ page?: string }>;
@@ -11,7 +12,7 @@ interface Props {
 
 export default async function AdminProjectsPage({ searchParams }: Props) {
   const { page } = await searchParams;
-  const res = await adminFetch("/api/projects");
+  const res = await adminFetch("/api/projects?includeDrafts=true");
   const allProjects: Project[] = res.ok ? await res.json() : [];
   const { pageItems: projects, currentPage, totalPages } = paginate(allProjects, Number(page));
 
@@ -44,7 +45,7 @@ export default async function AdminProjectsPage({ searchParams }: Props) {
             <tbody>
               {projects.map((project) => (
                 <tr key={project.id} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 text-text font-medium">{project.title}</td>
+                  <td className="px-5 py-3 text-text font-medium">{project.title}<DraftBadge status={project.status} /></td>
                   <td className="px-5 py-3 text-muted">{project.industry}</td>
                   <td className="px-5 py-3 text-muted">{project.featured ? "Yes" : "No"}</td>
                   <td className="px-5 py-3 text-right whitespace-nowrap">

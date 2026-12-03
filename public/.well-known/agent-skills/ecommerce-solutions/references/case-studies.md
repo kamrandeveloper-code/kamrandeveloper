@@ -1,4 +1,4 @@
-# E-Commerce Solutions — Case Studies
+# E-Commerce Solutions, Case Studies
 
 Source of truth: https://www.kamrandeveloper.com/case-studies
 

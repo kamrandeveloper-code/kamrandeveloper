@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getService, getServices } from "@/lib/api";
-import { serviceIcons } from "@/components/ServiceCard";
+import { serviceIcon } from "@/components/ServiceCard";
+import EngagementSteps from "@/components/EngagementSteps";
+import WorkingAbroadCard from "@/components/WorkingAbroadCard";
+import { renderContent } from "@/lib/content";
+import { groupLabel, groupOf } from "@/lib/service-groups";
 import { serviceSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
 import { baseMetadata, BASE_URL } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
@@ -25,11 +29,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = await getService(slug);
   if (!service) return {};
   return baseMetadata({
-    title: `${service.title} — Services`,
+    title: `${service.title} | Services`,
     description: service.description,
     alternates: { canonical: `${BASE_URL}/services/${slug}` },
     openGraph: {
-      title: `${service.title} — Kamran`,
+      title: `${service.title} | Kamran Developer`,
       description: service.tagline,
       url: `${BASE_URL}/services/${slug}`,
     },
@@ -59,7 +63,7 @@ export default async function ServiceDetailPage({ params }: Props) {
   const ctaUrl = service.engagement.ctaUrl;
   const secondaryCtaText = service.engagement.secondaryCtaText || "See past projects";
   const secondaryCtaUrl = service.engagement.secondaryCtaUrl || "/projects";
-  const icon = serviceIcons[service.slug];
+  const icon = serviceIcon(service);
 
   const breadcrumb = breadcrumbSchema([
     { name: "Home", url: BASE_URL },
@@ -96,9 +100,12 @@ export default async function ServiceDetailPage({ params }: Props) {
               <div className="w-12 h-12 rounded-xl bg-accent/10 text-accent flex items-center justify-center shrink-0">
                 {icon}
               </div>
-              {service.featured && (
-                <span className="text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-accent text-white">AI</span>
-              )}
+              <Link
+                href={`/services#${groupOf(service)}`}
+                className="text-[10px] font-bold tracking-widest uppercase px-2.5 py-1 rounded-full bg-accent/10 text-accent border border-accent/25 hover:bg-accent hover:text-white transition-colors"
+              >
+                {groupLabel(service)}
+              </Link>
             </div>
             <div className="w-10 h-0.5 bg-accent rounded-full mb-5" />
             <h1 className="font-display font-bold text-4xl sm:text-5xl text-text leading-tight mb-4 max-w-2xl">
@@ -129,7 +136,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <h2 className="font-display font-bold text-xl text-text mb-4">Overview</h2>
                 <div
                   className="article-content text-muted leading-relaxed text-base sm:text-lg"
-                  dangerouslySetInnerHTML={{ __html: service.longDescription }}
+                  dangerouslySetInnerHTML={{ __html: renderContent(service.longDescription) }}
                 />
               </div>
 
@@ -249,9 +256,13 @@ export default async function ServiceDetailPage({ params }: Props) {
               {service.engagement.customHtml && (
                 <div className="space-y-5" dangerouslySetInnerHTML={{ __html: service.engagement.customHtml }} />
               )}
+
+              <WorkingAbroadCard compact />
             </div>
             </div>
           </div>
+
+          <EngagementSteps className="mb-20" />
 
           <AboutMeCard />
 
@@ -263,7 +274,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               href: `/services/${s.slug}`,
               title: s.title,
               excerpt: s.description,
-              tag: s.featured ? "AI" : undefined,
+              tag: groupLabel(s),
             }))}
           />
 

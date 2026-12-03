@@ -113,7 +113,7 @@ export default function BlogForm({ action, post, categories = [] }: Props) {
 
       <div>
         <label className="block text-sm font-medium text-text mb-1.5">
-          In-Article TL;DR <span className="text-muted font-normal">(optional — shown as a callout box inside the article itself, not on cards)</span>
+          In-Article TL;DR <span className="text-muted font-normal">(optional, shown as a callout box inside the article itself, not on cards)</span>
         </label>
         <textarea
           name="quickSummary"
@@ -128,7 +128,7 @@ export default function BlogForm({ action, post, categories = [] }: Props) {
 
       <details className="border border-border rounded-lg px-4 py-3 group">
         <summary className="cursor-pointer text-sm font-medium text-text select-none">
-          SEO &amp; social overrides <span className="text-muted font-normal">(optional — leave blank to fall back to Title / Summary above)</span>
+          SEO &amp; social overrides <span className="text-muted font-normal">(optional, leave blank to fall back to Title / Summary above)</span>
         </summary>
         <div className="mt-4 space-y-4">
           <div>

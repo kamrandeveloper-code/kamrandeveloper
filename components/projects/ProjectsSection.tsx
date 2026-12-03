@@ -16,7 +16,7 @@ export default function ProjectsSection({ projects }: { projects: Project[] }) {
             </h2>
           </div>
           <p className="text-muted text-base max-w-xs leading-relaxed">
-            Real systems for real businesses — each one solving a specific operational problem.
+            Real systems for real businesses, each one solving a specific operational problem.
           </p>
         </div>
 

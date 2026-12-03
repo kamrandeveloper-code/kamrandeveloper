@@ -222,3 +222,28 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--color-text);
   font-weight: 600;
 }
+
+
+.service-card-shape {
+  /* Notched card outline. Every corner, including the notch around the icon
+     badge, uses a 12px radius (= Tailwind rounded-xl, same as the badge). */
+  pointer-events: none;
+  border-radius: 12px;
+
+  clip-path: shape(
+    from 84px 0,
+    line to calc(100% - 12px) 0,
+    curve to 100% 12px with 100% 0,
+    line to 100% calc(100% - 12px),
+    curve to calc(100% - 12px) 100% with 100% 100%,
+    line to 12px 100%,
+    curve to 0 calc(100% - 12px) with 0 100%,
+    line to 0 84px,
+    curve to 12px 72px with 0 72px,
+    line to 60px 72px,
+    curve to 72px 60px with 72px 72px,
+    line to 72px 12px,
+    curve to 84px 0 with 72px 0,
+    close
+  );
+}

@@ -11,7 +11,7 @@ const OG_IMAGE = {
   url: `${BASE_URL}/opengraph.jpeg`,
   width: 1376,
   height: 768,
-  alt: "Kamran — Custom Software Developer",
+  alt: "Kamran Developer | Custom Software Developer",
 };
 
 export function baseMetadata(overrides: Partial<Metadata> = {}): Metadata {
@@ -21,19 +21,11 @@ export function baseMetadata(overrides: Partial<Metadata> = {}): Metadata {
     metadataBase: new URL(BASE_URL),
 
     title: {
-      default: "Kamran — Custom Software Developer for Businesses",
-      template: "%s | Kamran",
+      default: "Kamran Developer | Custom Software Developer for Businesses",
+      template: "%s | Kamran Developer",
     },
     description:
       "Custom software developer building management systems, business software, API integrations, and modern web applications for growing businesses.",
-    keywords: [
-      "custom software developer",
-      "management systems",
-      "business software Pakistan",
-      "ASP.NET Core developer",
-      "Next.js developer",
-      "API integrations",
-    ],
     authors: [{ name: "Kamran" }],
     creator: "Kamran",
     icons: {
@@ -44,8 +36,8 @@ export function baseMetadata(overrides: Partial<Metadata> = {}): Metadata {
       type: "website",
       locale: "en_US",
       url: BASE_URL,
-      siteName: "Kamran — Custom Software Developer",
-      title: "Kamran — Custom Software Developer for Businesses",
+      siteName: "Kamran Developer",
+      title: "Kamran Developer | Custom Software Developer for Businesses",
       description:
         "Custom software developer building management systems, business software, API integrations, and modern web applications.",
       images: [OG_IMAGE],
@@ -53,7 +45,7 @@ export function baseMetadata(overrides: Partial<Metadata> = {}): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: "Kamran — Custom Software Developer",
+      title: "Kamran Developer | Custom Software Developer",
       description: "Custom software developer for growing businesses.",
       creator: "@kamrandev",
       images: [`${BASE_URL}/profile.jpeg`],

@@ -6,6 +6,7 @@ import type { ActionState } from "@/lib/actions/case-studies";
 import FaqRepeater from "../FaqRepeater";
 import ListInput from "../ListInput";
 import RichTextEditor from "../blogs/RichTextEditor";
+import { StatusSelect } from "../StatusField";
 
 interface Props {
   action: (prevState: ActionState, formData: FormData) => Promise<ActionState>;
@@ -79,7 +80,7 @@ export default function CaseStudyForm({ action, caseStudy }: Props) {
 
       <div>
         <label className="block text-sm font-medium text-text mb-1.5">
-          Quick Summary <span className="text-muted font-normal">(optional — shown as a highlighted callout if filled in)</span>
+          Quick Summary <span className="text-muted font-normal">(optional, shown as a highlighted callout if filled in)</span>
         </label>
         <textarea
           name="quickSummary"
@@ -222,6 +223,8 @@ export default function CaseStudyForm({ action, caseStudy }: Props) {
           />
         </div>
       </div>
+
+      <StatusSelect defaultValue={caseStudy?.status} />
 
       <button
         type="submit"

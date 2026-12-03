@@ -6,6 +6,7 @@ import type { ActionState } from "@/lib/actions/projects";
 import FaqRepeater from "../FaqRepeater";
 import ListInput from "../ListInput";
 import RichTextEditor from "../blogs/RichTextEditor";
+import { StatusSelect } from "../StatusField";
 
 interface Props {
   action: (prevState: ActionState, formData: FormData) => Promise<ActionState>;
@@ -141,7 +142,7 @@ export default function ProjectForm({ action, project }: Props) {
 
       <div>
         <label className="block text-sm font-medium text-text mb-1.5">
-          Quick Summary <span className="text-muted font-normal">(optional — shown as a highlighted callout if filled in)</span>
+          Quick Summary <span className="text-muted font-normal">(optional, shown as a highlighted callout if filled in)</span>
         </label>
         <textarea
           name="quickSummary"
@@ -159,7 +160,7 @@ export default function ProjectForm({ action, project }: Props) {
           defaultValue={project?.longDescription}
           rows={4}
           required
-          placeholder="A fuller overview of what was built, for whom, and why — shown in the project's Overview section"
+          placeholder="A fuller overview of what was built, for whom, and why, shown in the project's Overview section"
           className="w-full px-3 py-2.5 bg-surface border border-border rounded-lg text-text text-sm focus:outline-none focus:border-accent"
         />
       </div>
@@ -211,7 +212,7 @@ export default function ProjectForm({ action, project }: Props) {
 
       <details className="border border-border rounded-lg px-4 py-3 group">
         <summary className="cursor-pointer text-sm font-medium text-text select-none">
-          SEO &amp; social overrides <span className="text-muted font-normal">(optional — leave blank to fall back to Title / Description above)</span>
+          SEO &amp; social overrides <span className="text-muted font-normal">(optional, leave blank to fall back to Title / Description above)</span>
         </summary>
         <div className="mt-4 space-y-4">
           <div>
@@ -288,7 +289,7 @@ export default function ProjectForm({ action, project }: Props) {
             </div>
           </div>
           <p className="text-xs text-muted">
-            The Banner image below is used as the OG/Twitter preview image automatically — no separate upload needed.
+            The Banner image below is used as the OG/Twitter preview image automatically, no separate upload needed.
           </p>
         </div>
       </details>
@@ -326,7 +327,18 @@ export default function ProjectForm({ action, project }: Props) {
       </div>
 
       <div>
-        <p className="block text-sm font-medium text-text mb-1.5">Demo credentials <span className="text-muted font-normal">(optional)</span></p>
+        <label htmlFor="demoVideoUrl" className="block text-sm font-medium text-text mb-1.5">
+          Demo video (YouTube URL) <span className="text-muted font-normal">(optional, shown publicly)</span>
+        </label>
+        <input
+          id="demoVideoUrl"
+          name="demoVideoUrl"
+          type="url"
+          placeholder="https://www.youtube.com/watch?v=… or https://youtu.be/…"
+          defaultValue={project?.demo?.videoUrl ?? ""}
+          className="w-full px-4 py-2.5 bg-bg border border-border rounded-xl text-text text-sm placeholder:text-muted focus:outline-none focus:border-accent mb-4"
+        />
+        <p className="block text-sm font-medium text-text mb-1.5">Demo credentials <span className="text-muted font-normal">(optional, private, never shown on the website)</span></p>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <InputWithCopy name="demoUrl" placeholder="Demo URL" defaultValue={project?.demo?.url} />
           <InputWithCopy name="demoEmail" placeholder="Demo email" defaultValue={project?.demo?.email} />
@@ -350,6 +362,8 @@ export default function ProjectForm({ action, project }: Props) {
           />
         </div>
       </div>
+
+      <StatusSelect defaultValue={project?.status} />
 
       <button
         type="submit"

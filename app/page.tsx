@@ -27,7 +27,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(webpageSchema({
             url: BASE_URL,
-            name: "Kamran — Custom Software Developer for Businesses",
+            name: "Kamran Developer | Custom Software Developer for Businesses",
             description: "Custom software developer building management systems, business software, API integrations, and modern web applications.",
             significantLink: [
               `${BASE_URL}/about`,
@@ -38,8 +38,6 @@ export default async function HomePage() {
         }}
       />
 
-
-      // In HomePage component, add:
       {faqs.length > 0 && (
         <script
           type="application/ld+json"

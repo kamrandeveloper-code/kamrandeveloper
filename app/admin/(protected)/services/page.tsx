@@ -4,6 +4,7 @@ import type { Service } from "@/lib/api";
 import { deleteService } from "@/lib/actions/services";
 import { paginate } from "@/lib/pagination";
 import Pagination from "@/components/admin/Pagination";
+import { DraftBadge } from "../StatusField";
 
 interface Props {
   searchParams: Promise<{ page?: string }>;
@@ -11,7 +12,7 @@ interface Props {
 
 export default async function AdminServicesPage({ searchParams }: Props) {
   const { page } = await searchParams;
-  const res = await adminFetch("/api/services");
+  const res = await adminFetch("/api/services?includeDrafts=true");
   const allServices: Service[] = res.ok ? await res.json() : [];
   const { pageItems: services, currentPage, totalPages } = paginate(allServices, Number(page));
 
@@ -44,7 +45,7 @@ export default async function AdminServicesPage({ searchParams }: Props) {
             <tbody>
               {services.map((service) => (
                 <tr key={service.id} className="border-b border-border last:border-0">
-                  <td className="px-5 py-3 text-text font-medium">{service.title}</td>
+                  <td className="px-5 py-3 text-text font-medium">{service.title}<DraftBadge status={service.status} /></td>
                   <td className="px-5 py-3 text-muted">{service.slug}</td>
                   <td className="px-5 py-3 text-muted">{service.featured ? "Yes" : "No"}</td>
                   <td className="px-5 py-3 text-right whitespace-nowrap">
