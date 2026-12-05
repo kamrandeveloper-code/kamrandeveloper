@@ -7,6 +7,7 @@ import CaseStudiesTeaser from "@/components/CaseStudiesTeaser";
 import BlogTeaser from "@/components/BlogTeaser";
 import HomeFaqSection from "@/components/HomeFaqSection";
 import CTASection from "@/components/CTASection";
+import Reveal from "@/components/ui/Reveal";
 import { baseMetadata, BASE_URL, buildAlternates } from "@/lib/seo";
 import { getProjects, getFaqs } from "@/lib/api";
 import { webpageSchema } from "@/lib/schema";
@@ -48,14 +49,14 @@ export default async function HomePage() {
       )}
 
       <HeroSection />
-      <ServicesSection />
-      <ProjectsSection projects={projects} />
-      <AboutSection />
-      <TestimonialsSection />
-      <CaseStudiesTeaser />
-      <BlogTeaser />
-      <HomeFaqSection faqs={faqs} />
-      <CTASection />
+      <Reveal fade><ServicesSection /></Reveal>
+      <Reveal fade><ProjectsSection projects={projects} /></Reveal>
+      <Reveal fade><AboutSection /></Reveal>
+      <Reveal fade><TestimonialsSection /></Reveal>
+      <Reveal fade><CaseStudiesTeaser /></Reveal>
+      <Reveal fade><BlogTeaser /></Reveal>
+      <Reveal fade><HomeFaqSection faqs={faqs} /></Reveal>
+      <Reveal fade><CTASection /></Reveal>
     </>
   );
 }

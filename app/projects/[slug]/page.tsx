@@ -3,12 +3,15 @@ import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
 import { getCaseStudy, getProject, getProjects, getIndustries } from "@/lib/api";
-import { projectSchema, breadcrumbSchema, faqSchema } from "@/lib/schema";
+import { projectSchema, breadcrumbSchema, faqSchema, gallerySchema } from "@/lib/schema";
 import { BASE_URL, baseMetadata } from "@/lib/seo";
 import { formatDate } from "@/lib/format";
 import FaqAccordion from "@/components/FaqAccordion";
 import ContactCTAButton from "@/components/ContactCTAButton";
 import { getYouTubeEmbedUrl } from "@/lib/youtube";
+import { resolveGallery } from "@/lib/gallery";
+import ProjectGallery from "@/components/projects/ProjectGallery";
+import Reveal from "@/components/ui/Reveal";
 import ProjectCard from "@/components/projects/ProjectCard";
 
 interface Props {
@@ -72,6 +75,7 @@ export default async function ProjectPage({ params }: Props) {
   // Only link to a case study that actually exists (audit KD-002: broken link → 404).
   const caseStudyHref = matchingCaseStudy ? `/case-studies/${matchingCaseStudy.slug}` : "/case-studies";
   const demoEmbedUrl = getYouTubeEmbedUrl(project.demo?.videoUrl);
+  const gallery = resolveGallery(project.gallery, project.title);
   const color = industryColors[project.industry] ?? "var(--color-accent)";
 
   const industries = await getIndustries();
@@ -90,6 +94,9 @@ export default async function ProjectPage({ params }: Props) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumb) }} />
+      {gallery.length > 0 && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(gallerySchema({ pageUrl: `${BASE_URL}/projects/${project.slug}`, projectTitle: project.title, items: gallery, uploadDate: project.updatedAt })) }} />
+      )}
       {project.faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(project.faqs)) }} />
       )}
@@ -211,6 +218,16 @@ export default async function ProjectPage({ params }: Props) {
             </div>
 
           </div>
+
+          {/* ── Gallery: screenshots + demo videos ── */}
+          {gallery.length > 0 && (
+            <Reveal>
+              <section className="mb-20" aria-labelledby="gallery-heading">
+                <h2 id="gallery-heading" className="font-display font-bold text-2xl sm:text-3xl text-text mb-8">Screenshots and demos</h2>
+                <ProjectGallery items={gallery} title={project.title} />
+              </section>
+            </Reveal>
+          )}
 
           {/* ── Main 2-col layout ── */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 mb-20">

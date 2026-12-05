@@ -107,18 +107,18 @@ export default function HeroSection() {
           {/* Left column */}
           <div>
             {/* Headline */}
-            <h1 className="font-display font-bold tracking-tight leading-[1.05] text-[2.5rem] sm:text-[3.1rem] lg:text-[3.6rem] xl:text-[4rem] text-text mb-5">
+            <h1 style={{ animationDelay: "120ms" }} className="animate-rise font-display font-bold tracking-tight leading-[1.05] text-[2.5rem] sm:text-[3.1rem] lg:text-[3.6rem] xl:text-[4rem] text-text mb-5">
               Building Software for Industries Where Getting It{" "}
               <span className="text-accent">Wrong is Expensive.</span>
             </h1>
 
             {/* Subheading */}
-            <p className="text-muted leading-relaxed mb-8 text-base sm:text-lg lg:text-[1.1rem] xl:text-xl max-w-[54ch]">
+            <p style={{ animationDelay: "260ms" }} className="animate-rise text-muted leading-relaxed mb-8 text-base sm:text-lg lg:text-[1.1rem] xl:text-xl max-w-[54ch]">
               {developer.tagline}
             </p>
 
             {/* CTA Buttons */}
-            <div className="flex flex-row flex-wrap items-center gap-3 mb-10">
+            <div style={{ animationDelay: "400ms" }} className="animate-rise flex flex-row flex-wrap items-center gap-3 mb-10">
               <Link
                 href="/projects"
                 className="inline-flex items-center gap-2 font-semibold rounded-lg transition-all duration-200 text-sm px-6 py-3 bg-accent hover:bg-[var(--color-accent-hover)] text-white shadow-lg shadow-accent/20"
@@ -136,7 +136,7 @@ export default function HeroSection() {
             </div>
 
             {/* Social Links */}
-            <div className="flex items-center gap-3 mb-8">
+            <div style={{ animationDelay: "520ms" }} className="animate-rise flex items-center gap-3 mb-8">
               {socialLinks.map((social) => (
                 <a
                     key={social.name}
@@ -169,7 +169,7 @@ export default function HeroSection() {
             </div>
 
             {/* Tech Stack Strip */}
-         <div>
+         <div style={{ animationDelay: "640ms" }} className="animate-rise">
   {/* <p className="text-xs font-medium text-muted uppercase tracking-widest mb-3">
     Tech Stack
   </p> */}
@@ -246,8 +246,8 @@ export default function HeroSection() {
           </div>
 
           {/* Right column, profile image */}
-          <div className="hidden lg:flex items-center justify-end">
-            <div className="relative w-full overflow-hidden">
+          <div style={{ animationDelay: "300ms" }} className="animate-rise-scale hidden lg:flex items-center justify-end">
+            <div className="hero-float relative w-full overflow-hidden">
               <Image
                 src="/custom-software-developer.webp"
                 alt="Custom Software Developer Kamran: Building Software for Industries Where Getting It Wrong is Expensive."

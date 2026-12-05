@@ -153,6 +153,40 @@ export function projectSchema(project: {
   };
 }
 
+/** ImageObject / VideoObject entries for a project gallery (only what is visible on the page). */
+export function gallerySchema(g: {
+  pageUrl: string;
+  projectTitle: string;
+  items: { kind: "image" | "youtube" | "file-video"; url: string; thumb: string | null; embedUrl: string | null; alt: string; caption: string }[];
+  uploadDate?: string;
+}) {
+  const abs = (u: string) => (u.startsWith("http") ? u : `${SITE_URL}${u.startsWith("/") ? "" : "/"}${u}`);
+  const date = g.uploadDate ?? new Date().toISOString();
+  return {
+    "@context": "https://schema.org",
+    "@graph": g.items.map((it) =>
+      it.kind === "image"
+        ? {
+            "@type": "ImageObject",
+            contentUrl: abs(it.url),
+            name: it.alt,
+            caption: it.caption || it.alt,
+            representativeOfPage: false,
+            isPartOf: { "@type": "WebPage", "@id": g.pageUrl },
+          }
+        : {
+            "@type": "VideoObject",
+            name: it.alt,
+            description: it.caption || `${g.projectTitle}: ${it.alt}`,
+            thumbnailUrl: it.thumb ? [it.thumb] : [`${SITE_URL}/opengraph.jpeg`],
+            uploadDate: date,
+            ...(it.embedUrl ? { embedUrl: it.embedUrl.replace("&autoplay=1", "") } : { contentUrl: abs(it.url) }),
+            isPartOf: { "@type": "WebPage", "@id": g.pageUrl },
+          },
+    ),
+  };
+}
+
 export function articleSchema(article: {
   title: string;
   description: string;

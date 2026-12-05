@@ -3,7 +3,7 @@ import Image from "next/image";
 
 /**
  * BASELINE CARD for the whole site (derived from the homepage service card):
- * notched top-left corner holding a gradient icon badge, title beside the
+ * notched top-left corner holding a solid icon badge, title beside the
  * badge, an accent rule that grows on hover, body, a tag row and an arrow.
  * Every card type is built from these parts so the site feels consistent.
  * Shape: `.service-card-shape` in app/globals.css (clip-path, so shadows are
@@ -25,20 +25,21 @@ export function NotchCard({
     <div className={`group relative flex flex-col h-full w-full min-w-0 ${maxWidth} mx-auto rounded-xl p-5 sm:p-6 transition-transform duration-300 ease-out hover:-translate-y-1 ${className}`}>
       {/* Elevation (follows the notched shape) */}
       <div className="absolute inset-0 transition-[filter] duration-300 [filter:drop-shadow(0_1px_1px_rgb(15_23_42/0.04))_drop-shadow(0_6px_16px_rgb(15_23_42/0.06))] group-hover:[filter:drop-shadow(0_2px_4px_rgb(15_23_42/0.05))_drop-shadow(0_18px_36px_rgb(79_70_229/0.16))]">
-        {/* Border: hairline → accent gradient on hover */}
+        {/* Border: hairline → solid accent on hover */}
         <div className="service-card-shape absolute inset-0 bg-border" />
-        <div className="service-card-shape absolute inset-0 bg-gradient-to-br from-accent/70 via-accent/25 to-teal/50 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="service-card-shape absolute inset-0 bg-accent/60 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
         {/* Surface */}
-        <div className="service-card-shape absolute inset-px bg-gradient-to-b from-surface via-surface to-surface-2/60" />
-        {/* Soft accent glow, top-right */}
-        <div className="service-card-shape absolute inset-px bg-[radial-gradient(120%_70%_at_100%_0%,rgb(99_102_241/0.10),transparent_55%)] opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
+        <div className="service-card-shape absolute inset-px bg-surface" />
       </div>
 
       {/* Icon badge sitting in the notch. Icon size/weight is normalised here so every
           icon source (service icons, card-icons) renders crisp and equally bold. */}
-      <div className="absolute top-1 left-1 z-20 w-14 h-14 rounded-xl bg-gradient-to-br from-[#6D72F6] to-[#4338CA] text-white flex items-center justify-center shadow-lg shadow-accent/30 ring-1 ring-inset ring-white/15 transition-transform duration-300 group-hover:scale-105 [&_svg]:w-[26px] [&_svg]:h-[26px] [&_svg]:stroke-[1.85] [&_svg]:drop-shadow-[0_1px_1px_rgb(30_27_75/0.35)]">
+      <div className="absolute top-1 left-1 z-20 w-14 h-14 rounded-xl bg-accent text-white flex items-center justify-center shadow-lg shadow-accent/30 ring-1 ring-inset ring-white/15 transition-transform duration-300 group-hover:scale-105 [&_svg]:w-[26px] [&_svg]:h-[26px] [&_svg]:stroke-[1.85] [&_svg]:drop-shadow-[0_1px_1px_rgb(30_27_75/0.35)]">
         {icon}
       </div>
+
+      {/* Accent rule in the notch, just below the icon badge (outside the card body); widens on hover to the badge width. */}
+      <div aria-hidden="true" className="absolute left-1 top-[66px] z-20 h-0.5 w-8 rounded-full bg-accent/50 transition-all duration-300 ease-out group-hover:w-14 group-hover:bg-accent" />
 
       <div className="relative z-10 flex flex-col flex-1 min-w-0">{children}</div>
     </div>
@@ -46,7 +47,7 @@ export function NotchCard({
 }
 
 /**
- * Title row beside the notch + growing accent rule. When `href` is given the
+ * Title row beside the notch (the growing accent rule now lives in `NotchCard`, under the icon badge). When `href` is given the
  * title link is "stretched" over the whole card, so the entire card is
  * clickable while other buttons inside (z-20) stay usable.
  */
@@ -63,7 +64,7 @@ export function NotchCardHeader({
 }) {
   return (
     <>
-      <div className="pl-14 min-h-10 min-w-0 flex flex-col justify-center mb-5">
+      <div className="pl-14 min-h-10 min-w-0 flex flex-col justify-center mb-9">
         {eyebrow && (
           <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-accent/80 mb-1 truncate">{eyebrow}</span>
         )}
@@ -77,7 +78,6 @@ export function NotchCardHeader({
           )}
         </Heading>
       </div>
-      <div className="h-0.5 w-8 rounded-full bg-gradient-to-r from-accent/50 to-accent/10 mb-4 transition-all duration-300 group-hover:w-16 group-hover:from-accent group-hover:to-teal/60" />
     </>
   );
 }
@@ -93,7 +93,6 @@ export function NotchCardMedia({ src, alt, sizes, position = "top" }: { src: str
         className={`object-cover ${position === "top" ? "object-top" : "object-center"} transition-transform duration-700 ease-out group-hover:scale-[1.04]`}
         sizes={sizes}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/25 via-transparent to-transparent opacity-70 transition-opacity duration-300 group-hover:opacity-40" />
     </div>
   );
 }

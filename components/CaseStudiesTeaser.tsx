@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCaseStudies } from "@/lib/api";
 import { CaseStudyCard } from "@/components/ContentCards";
+import Reveal from "@/components/ui/Reveal";
 
 export default async function CaseStudiesTeaser() {
   const caseStudies = await getCaseStudies();
@@ -31,11 +32,11 @@ export default async function CaseStudiesTeaser() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Reveal stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {featured.map((project) => (
             <CaseStudyCard key={project.slug} caseStudy={project} detailed />
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

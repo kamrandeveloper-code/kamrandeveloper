@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { BASE_URL } from "@/lib/seo";
+import { resolveGallery } from "@/lib/gallery";
 import { getBlogPosts, getServices, getCaseStudies, getProjects, getIndustries } from "@/lib/api";
 
 /**
@@ -48,7 +49,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes,
     ...services.map((s) => entry(`/services/${s.slug}`, s.updatedAt)),
-    ...projects.map((p) => entry(`/projects/${p.slug}`, p.updatedAt)),
+    ...projects.map((p) => {
+      const gallery = resolveGallery(p.gallery, p.title);
+      const images = gallery.filter((g) => g.kind === "image").map((g) => g.url).filter((u) => u.startsWith("http"));
+      const videos = gallery
+        .filter((g) => g.kind === "youtube" && g.thumb && g.embedUrl)
+        .map((g) => ({
+          title: g.alt,
+          description: g.caption || `${p.title}: ${g.alt}`,
+          thumbnail_loc: g.thumb as string,
+          player_loc: (g.embedUrl as string).replace("&autoplay=1", ""),
+        }));
+      return {
+        ...entry(`/projects/${p.slug}`, p.updatedAt),
+        ...(images.length ? { images } : {}),
+        ...(videos.length ? { videos } : {}),
+      };
+    }),
     ...caseStudies.map((c) => entry(`/case-studies/${c.slug}`, c.updatedAt)),
     ...blogPosts.map((p) => entry(`/blog/${p.slug}`, p.updatedAt)),
     ...industries.map((i) => entry(`/industry/${i.slug}`, i.updatedAt)),

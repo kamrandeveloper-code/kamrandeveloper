@@ -134,6 +134,16 @@ export interface CaseStudy {
   updatedAt: string;
 }
 
+/** Screenshot or video in a project gallery. */
+export interface GalleryItem {
+  type: "image" | "video";
+  /** Image URL, uploaded video URL, or a YouTube link. */
+  url: string;
+  /** Alt text for images / title for videos (used for search indexing). */
+  alt: string;
+  caption: string;
+}
+
 export interface Project {
   id: number;
   slug: string;
@@ -153,6 +163,7 @@ export interface Project {
   demo?: DemoInfo | null;
   quickSummary?: string | null;
   faqs: FaqItem[];
+  gallery?: GalleryItem[];
   metaTitle?: string | null;
   metaDescription?: string | null;
   ogTitle?: string | null;

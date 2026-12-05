@@ -10,6 +10,7 @@ import { baseMetadata, BASE_URL } from "@/lib/seo";
 import RelatedCarousel from "@/components/RelatedCarousel";
 import FaqAccordion from "@/components/FaqAccordion";
 import ContactCTAButton from "@/components/ContactCTAButton";
+import Reveal from "@/components/ui/Reveal";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -39,10 +40,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 const isExternal = (url: string) => /^https?:\/\//.test(url);
 
 const primaryCtaClass =
-  "inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent hover:bg-[var(--color-accent-hover)] text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-lg shadow-accent/20";
+  "group inline-flex items-center justify-center gap-2 px-6 py-3 bg-accent hover:bg-[var(--color-accent-hover)] hover:-translate-y-0.5 hover:shadow-xl hover:shadow-accent/30 active:translate-y-0 text-white text-sm font-semibold rounded-xl transition-all duration-300 shadow-lg shadow-accent/20";
 
 const arrowIcon = (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+  <svg className="arrow-nudge w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
   </svg>
 );
@@ -98,7 +99,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Breadcrumb */}
-          <nav className="flex items-center gap-2 text-sm text-muted mb-10">
+          <nav className="animate-rise flex items-center gap-2 text-sm text-muted mb-10">
             <Link href="/" className="hover:text-accent transition-colors">Home</Link>
             <span>/</span>
             <Link href="/services" className="hover:text-accent transition-colors">Services</Link>
@@ -107,22 +108,22 @@ export default async function ServiceDetailPage({ params }: Props) {
           </nav>
 
           {/* Hero: what is this, in one glance */}
-          <header className="grid grid-cols-1 lg:grid-cols-5 gap-10 lg:gap-14 items-start mb-20">
-            <div className="lg:col-span-3">
+          <header className="mb-20">
+            <div>
               <Link
                 href={`/services#${groupOf(service)}`}
-                className="inline-flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full bg-accent/10 text-accent border border-accent/25 hover:bg-accent hover:text-white transition-colors mb-6"
+                style={{ animationDelay: "80ms" }} className="animate-rise inline-flex items-center gap-2 text-[11px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full bg-accent/10 text-accent border border-accent/25 hover:bg-accent hover:text-white transition-colors mb-6"
               >
                 <span className="flex [&>svg]:w-4 [&>svg]:h-4">{icon}</span>
                 {groupLabel(service)}
               </Link>
-              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-text leading-[1.1] mb-5">
+              <h1 style={{ animationDelay: "160ms" }} className="animate-rise font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-text leading-[1.1] mb-5">
                 {service.title}
               </h1>
-              <p className="text-text/80 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+              <p style={{ animationDelay: "240ms" }} className="animate-rise text-text/80 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
                 {service.tagline}
               </p>
-              <div className="flex flex-wrap gap-3">
+              <div style={{ animationDelay: "320ms" }} className="animate-rise flex flex-wrap gap-3">
                 {primaryCta}
                 {secondaryCtaUrl !== "none" && (
                   <Link
@@ -135,40 +136,10 @@ export default async function ServiceDetailPage({ params }: Props) {
                 )}
               </div>
             </div>
-
-            {/* At a glance */}
-            <aside className="lg:col-span-2 bg-surface border border-border rounded-xl p-6" aria-label="At a glance">
-              <p className="text-xs font-bold tracking-widest uppercase text-accent mb-5">At a glance</p>
-              <dl className="space-y-4">
-                {service.engagement.type && (
-                  <div>
-                    <dt className="text-xs text-muted uppercase tracking-wider mb-1">How we work</dt>
-                    <dd className="font-semibold text-text text-sm">{service.engagement.type}</dd>
-                  </div>
-                )}
-                {service.engagement.timeline && (
-                  <div>
-                    <dt className="text-xs text-muted uppercase tracking-wider mb-1">Typical timeline</dt>
-                    <dd className="font-semibold text-text text-sm">{service.engagement.timeline}</dd>
-                  </div>
-                )}
-                {service.idealFor[0] && (
-                  <div>
-                    <dt className="text-xs text-muted uppercase tracking-wider mb-1">Best for</dt>
-                    <dd className="font-semibold text-text text-sm">{service.idealFor[0]}</dd>
-                  </div>
-                )}
-              </dl>
-              {service.engagement.note && (
-                <p className="mt-5 pt-4 border-t border-border text-xs text-muted/80 leading-relaxed">
-                  {service.engagement.note}
-                </p>
-              )}
-            </aside>
           </header>
 
           {/* Overview: short plain answer, full detail one click away */}
-          <section className="mb-20 max-w-3xl" aria-labelledby="overview-heading">
+          <Reveal><section className="mb-20 max-w-3xl" aria-labelledby="overview-heading">
             <h2 id="overview-heading" className="font-display font-bold text-2xl sm:text-3xl text-text mb-4">Overview</h2>
             <p className="text-muted text-base sm:text-lg leading-relaxed">
               {service.quickSummary || service.description}
@@ -185,11 +156,11 @@ export default async function ServiceDetailPage({ params }: Props) {
                 />
               </details>
             )}
-          </section>
+          </section></Reveal>
 
           {/* What you get */}
           {service.benefits.length > 0 && (
-            <section className="mb-20" aria-labelledby="benefits-heading">
+            <Reveal><section className="mb-20" aria-labelledby="benefits-heading">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
                 <div>
                   <h2 id="benefits-heading" className="font-display font-bold text-2xl sm:text-3xl text-text mb-8">What you get</h2>
@@ -208,10 +179,9 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </div>
                 <div
                   aria-hidden="true"
-                  className="hidden lg:flex relative aspect-[4/3] rounded-xl overflow-hidden items-center justify-center bg-gradient-to-br from-accent to-[#4338CA] text-white"
+                  className="hidden lg:flex relative aspect-[4/3] rounded-xl overflow-hidden items-center justify-center bg-accent text-white"
                 >
-                  <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_50%_at_30%_20%,rgba(255,255,255,0.18),transparent)]" />
-                  <div className="relative flex flex-col items-center gap-4 text-center px-8">
+                          <div className="relative flex flex-col items-center gap-4 text-center px-8">
                     <span className="w-20 h-20 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center [&>svg]:w-10 [&>svg]:h-10">
                       {icon}
                     </span>
@@ -219,12 +189,12 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </div>
                 </div>
               </div>
-            </section>
+            </section></Reveal>
           )}
 
           {/* Who it is for */}
           {service.idealFor.length > 0 && (
-            <section className="mb-20" aria-labelledby="for-heading">
+            <Reveal><section className="mb-20" aria-labelledby="for-heading">
               <h2 id="for-heading" className="font-display font-bold text-2xl sm:text-3xl text-text mb-8">Who this is for</h2>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-4 max-w-4xl">
                 {service.idealFor.map((item) => (
@@ -234,11 +204,11 @@ export default async function ServiceDetailPage({ params }: Props) {
                   </li>
                 ))}
               </ul>
-            </section>
+            </section></Reveal>
           )}
 
           {/* Process + Technologies */}
-          <section className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 mb-20">
+          <Reveal><section className="grid grid-cols-1 lg:grid-cols-5 gap-12 lg:gap-16 mb-20">
             {service.process.length > 0 && (
               <div className="lg:col-span-3" aria-labelledby="process-heading">
                 <h2 id="process-heading" className="font-display font-bold text-2xl sm:text-3xl text-text mb-8">How it works</h2>
@@ -267,7 +237,7 @@ export default async function ServiceDetailPage({ params }: Props) {
                 </div>
               </div>
             )}
-          </section>
+          </section></Reveal>
 
           {service.engagement.customHtml && (
             <div className="space-y-5 mb-20" dangerouslySetInnerHTML={{ __html: service.engagement.customHtml }} />
@@ -275,14 +245,14 @@ export default async function ServiceDetailPage({ params }: Props) {
 
           {/* FAQ */}
           {service.faqs.length > 0 && (
-            <section className="mb-20 max-w-3xl" aria-labelledby="faq-heading">
+            <Reveal><section className="mb-20 max-w-3xl" aria-labelledby="faq-heading">
               <h2 id="faq-heading" className="font-display font-bold text-2xl sm:text-3xl text-text mb-6">Frequently asked questions</h2>
               <FaqAccordion items={service.faqs} />
-            </section>
+            </section></Reveal>
           )}
 
           {/* Closing CTA */}
-          <section className="rounded-xl bg-accent/5 border border-accent/15 text-center px-6 py-14 sm:py-16 mb-20">
+          <Reveal><section className="rounded-xl bg-accent/5 border border-accent/15 text-center px-6 py-14 sm:py-16 mb-20">
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-text mb-3 leading-tight">
               Let&apos;s talk about your project.
             </h2>
@@ -290,7 +260,7 @@ export default async function ServiceDetailPage({ params }: Props) {
               Tell me what you are dealing with and I will reply with what makes sense to do next.
             </p>
             {primaryCta}
-          </section>
+          </section></Reveal>
 
           {/* Related services */}
           <RelatedCarousel

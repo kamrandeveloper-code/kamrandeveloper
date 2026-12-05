@@ -1,5 +1,6 @@
 import { getTestimonials } from "@/lib/api";
 import { testimonialsSchema } from "@/lib/schema";
+import Reveal from "@/components/ui/Reveal";
 
 export default async function TestimonialsSection() {
   const testimonials = await getTestimonials();
@@ -22,7 +23,7 @@ export default async function TestimonialsSection() {
         </div>
 
         {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <Reveal stagger className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {testimonials.map((t) => (
             <article
               key={t.id}
@@ -61,7 +62,7 @@ export default async function TestimonialsSection() {
               </footer>
             </article>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );

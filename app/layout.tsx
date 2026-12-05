@@ -4,6 +4,8 @@ import Script from "next/script"; // ← import this
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import ScrollProgress from "@/components/ScrollProgress";
+import CustomCursor from "@/components/CustomCursor";
 import ContactFloat from "@/components/ContactFloat";
 import { EmailPopupProvider } from "@/components/EmailPopupContext";
 import { baseMetadata } from "@/lib/seo";
@@ -76,6 +78,8 @@ export default function RootLayout({
         />
 
         <EmailPopupProvider>
+          <ScrollProgress />
+          <CustomCursor />
           <Header />
           <main id="main" tabIndex={-1} className="flex-1">
             {children}

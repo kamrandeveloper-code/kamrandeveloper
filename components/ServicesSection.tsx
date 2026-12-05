@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
+import Reveal from "@/components/ui/Reveal";
+// import Image from "next/image"; // only used by the commented video banner
 import { getServices } from "@/lib/api";
 import { ServiceCard, ServiceLinkCard } from "@/components/ServiceCard";
 import ContactCTAButton from "@/components/ContactCTAButton";
@@ -12,6 +13,7 @@ export default async function ServicesSection() {
   return (
     <section className="pb-12 bg-bg relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Video banner disabled (re-enable by uncommenting)
         <div className="relative w-full mb-24 overflow-hidden rounded-2xl min-h-[320px] sm:min-h-[420px] lg:min-h-[500px]">
           <video
             className="absolute inset-0 w-full h-full object-cover"
@@ -57,6 +59,7 @@ export default async function ServicesSection() {
             </p>
           </div>
         </div>
+        */}
 
         {/* Three primary offers (audit KD-041): first service of each group. */}
         <div className="mb-8 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
@@ -74,7 +77,7 @@ export default async function ServicesSection() {
             </svg>
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <Reveal stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {primary.map((service) => (
             <div key={service.slug} className="flex flex-col">
               {showGroupLabels && (
@@ -85,16 +88,16 @@ export default async function ServicesSection() {
               </div>
             </div>
           ))}
-        </div>
+        </Reveal>
 
         {others.length > 0 && (
           <div className="mt-10">
             <h3 className="text-sm font-semibold text-text mb-4">Also available</h3>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <Reveal stagger className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {others.map((service) => (
                 <ServiceLinkCard key={service.slug} service={service} />
               ))}
-            </div>
+            </Reveal>
           </div>
         )}
 

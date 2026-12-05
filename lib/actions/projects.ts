@@ -19,6 +19,21 @@ function buildDemo(formData: FormData) {
   return { url, email, password, videoUrl: videoUrl || null };
 }
 
+function buildGallery(formData: FormData) {
+  const types = formData.getAll("galleryType").map(String);
+  const urls = formData.getAll("galleryUrl").map(String);
+  const alts = formData.getAll("galleryAlt").map(String);
+  const captions = formData.getAll("galleryCaption").map(String);
+  return urls
+    .map((url, i) => ({
+      type: types[i] === "video" ? "video" : "image",
+      url: url.trim(),
+      alt: (alts[i] ?? "").trim(),
+      caption: (captions[i] ?? "").trim(),
+    }))
+    .filter((g) => g.url.length > 0);
+}
+
 async function buildPayload(formData: FormData) {
   const architecture = String(formData.get("architecture") ?? "").trim();
   const quickSummary = String(formData.get("quickSummary") ?? "").trim();
@@ -41,6 +56,7 @@ async function buildPayload(formData: FormData) {
     status: formData.get("status") === "draft" ? "draft" : "published",
     quickSummary: quickSummary.length > 0 ? quickSummary : null,
     faqs: formDataToFaqs(formData),
+    gallery: buildGallery(formData),
     metaTitle: String(formData.get("metaTitle") ?? "").trim() || null,
     metaDescription: String(formData.get("metaDescription") ?? "").trim() || null,
     ogTitle: String(formData.get("ogTitle") ?? "").trim() || null,

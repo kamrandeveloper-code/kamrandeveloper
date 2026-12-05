@@ -5,6 +5,7 @@ import type { Project } from "@/lib/api";
 import type { ActionState } from "@/lib/actions/projects";
 import FaqRepeater from "../FaqRepeater";
 import ListInput from "../ListInput";
+import GalleryEditor from "./GalleryEditor";
 import RichTextEditor from "../blogs/RichTextEditor";
 import { StatusSelect } from "../StatusField";
 
@@ -345,6 +346,8 @@ export default function ProjectForm({ action, project }: Props) {
           <InputWithCopy name="demoPassword" placeholder="Demo password" defaultValue={project?.demo?.password} />
         </div>
       </div>
+
+      <GalleryEditor defaultValue={project?.gallery ?? []} />
 
       <div className="flex items-center gap-6">
         <label className="flex items-center gap-2 text-sm text-text">

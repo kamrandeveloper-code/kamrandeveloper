@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getBlogPosts } from "@/lib/api";
 import { BlogCard } from "@/components/ContentCards";
+import Reveal from "@/components/ui/Reveal";
 
 export default async function BlogTeaser() {
   const blogPosts = await getBlogPosts();
@@ -37,11 +38,11 @@ export default async function BlogTeaser() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Reveal stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {recent.map((post) => (
             <BlogCard key={post.slug} post={post} />
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
