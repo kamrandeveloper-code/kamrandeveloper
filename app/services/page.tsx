@@ -47,11 +47,11 @@ export default async function ServicesPage() {
             {/* Left: text */}
             <div>
               <p className="animate-rise text-xs font-bold tracking-[0.2em] uppercase text-accent mb-4">Rescue. Modernize. Build.</p>
-              <h1 style={{ animationDelay: "100ms" }} className="animate-rise font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-text leading-tight mb-5">
+              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-text leading-tight mb-5">
                 Software development{" "}
                 <span className="text-accent">services</span>
               </h1>
-              <p style={{ animationDelay: "200ms" }} className="animate-rise text-muted text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
+              <p className="text-muted text-base sm:text-lg leading-relaxed mb-8 max-w-xl">
                 Whether your app is stuck, your old system is holding you back or you need something new built,
                 every engagement starts with a clear, fixed-price scope.
               </p>
@@ -74,7 +74,7 @@ export default async function ServicesPage() {
             </div>
 
             {/* Right: image */}
-            <div style={{ animationDelay: "200ms" }} className="animate-rise relative h-[380px] lg:h-[460px] rounded-2xl overflow-hidden shadow-2xl shadow-black/10">
+            <div className="relative h-[380px] lg:h-[460px] rounded-2xl overflow-hidden shadow-2xl shadow-black/10">
               <Image
                 src="/services.png"
                 alt="Software development services"

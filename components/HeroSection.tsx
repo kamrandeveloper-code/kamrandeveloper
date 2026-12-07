@@ -107,13 +107,13 @@ export default function HeroSection() {
           {/* Left column */}
           <div>
             {/* Headline */}
-            <h1 style={{ animationDelay: "120ms" }} className="animate-rise font-display font-bold tracking-tight leading-[1.05] text-[2.5rem] sm:text-[3.1rem] lg:text-[3.6rem] xl:text-[4rem] text-text mb-5">
+            <h1 className="font-display font-bold tracking-tight leading-[1.05] text-[2.5rem] sm:text-[3.1rem] lg:text-[3.6rem] xl:text-[4rem] text-text mb-5">
               Building Software for Industries Where Getting It{" "}
               <span className="text-accent">Wrong is Expensive.</span>
             </h1>
 
             {/* Subheading */}
-            <p style={{ animationDelay: "260ms" }} className="animate-rise text-muted leading-relaxed mb-8 text-base sm:text-lg lg:text-[1.1rem] xl:text-xl max-w-[54ch]">
+            <p className="text-muted leading-relaxed mb-8 text-base sm:text-lg lg:text-[1.1rem] xl:text-xl max-w-[54ch]">
               {developer.tagline}
             </p>
 
@@ -246,8 +246,8 @@ export default function HeroSection() {
           </div>
 
           {/* Right column, profile image */}
-          <div style={{ animationDelay: "300ms" }} className="animate-rise-scale hidden lg:flex items-center justify-end">
-            <div className="hero-float relative w-full overflow-hidden">
+          <div className="hidden lg:flex items-center justify-end">
+            <div className="relative w-full overflow-hidden">
               <Image
                 src="/custom-software-developer.webp"
                 alt="Custom Software Developer Kamran: Building Software for Industries Where Getting It Wrong is Expensive."

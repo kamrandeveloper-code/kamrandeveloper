@@ -46,6 +46,7 @@ export default function Header() {
     alt="Kamran Logo"
     width={180}
     height={100}
+    sizes="180px"
     priority
     
   />

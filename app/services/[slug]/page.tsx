@@ -117,10 +117,10 @@ export default async function ServiceDetailPage({ params }: Props) {
                 <span className="flex [&>svg]:w-4 [&>svg]:h-4">{icon}</span>
                 {groupLabel(service)}
               </Link>
-              <h1 style={{ animationDelay: "160ms" }} className="animate-rise font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-text leading-[1.1] mb-5">
+              <h1 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-text leading-[1.1] mb-5">
                 {service.title}
               </h1>
-              <p style={{ animationDelay: "240ms" }} className="animate-rise text-text/80 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
+              <p className="text-text/80 text-lg sm:text-xl leading-relaxed mb-8 max-w-2xl">
                 {service.tagline}
               </p>
               <div style={{ animationDelay: "320ms" }} className="animate-rise flex flex-wrap gap-3">

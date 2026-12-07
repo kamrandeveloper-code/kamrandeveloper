@@ -61,16 +61,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .hero-animated-bg {
-  background: linear-gradient(
-    -45deg,
-    #F8FAFC,
-    #EEF2FF,
-    #F0FDFA,
-    #F5F3FF,
-    #F8FAFC
-  );
-  background-size: 400% 400%;
-  animation: gradient-shift 18s ease infinite;
+  /* Static: the old 18s background-position animation repainted the whole hero
+     on the main thread every frame (non-composited, hurt LCP/Speed Index). */
+  background: #F3F5FD;
 }
 
 .grid-pattern {

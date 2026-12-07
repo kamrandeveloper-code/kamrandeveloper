@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
   },
 
   experimental: {
+    inlineCss: true,
     serverActions: {
       bodySizeLimit: "10mb",
     },
