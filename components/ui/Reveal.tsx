@@ -30,20 +30,46 @@ export default function Reveal({
     const el = ref.current;
     if (!el) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return; // already in view
 
-    el.classList.add("reveal-hidden");
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.classList.remove("reveal-hidden");
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    let io: IntersectionObserver | undefined;
+    let cancelled = false;
+
+    const arm = () => {
+      if (cancelled) return;
+      // Never touch anything that is (even partly) inside the first screen: it
+      // was painted by the server render and may be the LCP element. Hiding an
+      // already painted element after hydration invalidates the LCP candidate
+      // (Lighthouse then reports NO_LCP / an LCP measurement error).
+      if (el.getBoundingClientRect().top < window.innerHeight * 1.1) return;
+
+      el.classList.add("reveal-hidden");
+      io = new IntersectionObserver(
+        ([entry]) => {
+          if (entry.isIntersecting) {
+            el.classList.remove("reveal-hidden");
+            io?.disconnect();
+          }
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.05 },
+      );
+      io.observe(el);
+    };
+
+    // Wait until the page has painted and loaded (LCP has settled) before arming
+    // the below-the-fold animation; off-screen content changing is invisible.
+    let idle = 0;
+    const onLoad = () => {
+      idle = window.setTimeout(arm, 150);
+    };
+    if (document.readyState === "complete") onLoad();
+    else window.addEventListener("load", onLoad, { once: true });
+
+    return () => {
+      cancelled = true;
+      window.removeEventListener("load", onLoad);
+      window.clearTimeout(idle);
+      io?.disconnect();
+    };
   }, []);
 
   return (

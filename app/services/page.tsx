@@ -39,7 +39,7 @@ export default async function ServicesPage() {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
 
-      <main className="min-h-screen bg-bg">
+      <div className="min-h-screen bg-bg">
 
         {/* ── Hero: text left, image right ── */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-28 pb-16">
@@ -163,7 +163,7 @@ export default async function ServicesPage() {
           </div>
 
         </div>
-      </main>
+      </div>
     </>
   );
 }

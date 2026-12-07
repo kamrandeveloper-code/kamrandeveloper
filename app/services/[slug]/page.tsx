@@ -95,7 +95,7 @@ export default async function ServiceDetailPage({ params }: Props) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema(service.faqs)) }} />
       )}
 
-      <main className="min-h-screen bg-bg pt-28 pb-24">
+      <div className="min-h-screen bg-bg pt-28 pb-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Breadcrumb */}
@@ -275,7 +275,7 @@ export default async function ServiceDetailPage({ params }: Props) {
           />
 
         </div>
-      </main>
+      </div>
     </>
   );
 }
