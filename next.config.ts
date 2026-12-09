@@ -41,38 +41,6 @@ const nextConfig: NextConfig = {
       bodySizeLimit: "10mb",
     },
   },
-
-  async redirects() {
-    return [
-      {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "kamrandeveloper.com",
-          },
-        ],
-        destination: "https://www.kamrandeveloper.com/:path*",
-        permanent: true,
-      },
-      {
-        source: "/:path*",
-        has: [
-          {
-            type: "host",
-            value: "www.kamrandeveloper.com",
-          },
-          {
-            type: "header",
-            key: "x-forwarded-proto",
-            value: "http",
-          },
-        ],
-        destination: "https://www.kamrandeveloper.com/:path*",
-        permanent: true,
-      },
-    ];
-  },
 };
 
 export default nextConfig;

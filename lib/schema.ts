@@ -1,4 +1,4 @@
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.kamrandeveloper.com";
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kamrandeveloper.com";
 
 export function personSchema() {
   return {
