@@ -13,6 +13,8 @@ function latest(dates: (string | undefined | null)[]): Date | undefined {
   return times.length ? new Date(Math.max(...times)) : undefined;
 }
 
+export const revalidate = 60;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [blogPosts, services, caseStudies, projects, industries] = await Promise.all([
     getBlogPosts(),
@@ -41,6 +43,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/contact` },
   ];
 
+  // Projects that duplicate a case study are canonicalised to it, so keep them out of the sitemap.
+  const caseStudySlugs = new Set(caseStudies.map((c) => c.slug));
+
   const entry = (path: string, updatedAt?: string) => ({
     url: `${BASE_URL}${path}`,
     lastModified: updatedAt ? new Date(updatedAt) : undefined,
@@ -49,7 +54,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     ...staticRoutes,
     ...services.map((s) => entry(`/services/${s.slug}`, s.updatedAt)),
-    ...projects.map((p) => {
+    ...projects.filter((p) => !caseStudySlugs.has(p.slug)).map((p) => {
       const gallery = resolveGallery(p.gallery, p.title);
       const images = gallery.filter((g) => g.kind === "image").map((g) => g.url).filter((u) => u.startsWith("http"));
       const videos = gallery

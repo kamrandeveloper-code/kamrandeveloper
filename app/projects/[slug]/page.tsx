@@ -28,8 +28,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const project = await getProject(slug);
+  const [project, sameStory] = await Promise.all([getProject(slug), getCaseStudy(slug)]);
   if (!project) return {};
+  // A case study with the same slug is the fuller version of this story: point search engines at it.
+  const canonical = sameStory ? `${BASE_URL}/case-studies/${slug}` : `${BASE_URL}/projects/${slug}`;
 
   const metaTitle = project.metaTitle || project.title;
   const metaDescription = project.metaDescription || project.description;
@@ -42,7 +44,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return baseMetadata({
     title: metaTitle,
     description: metaDescription,
-    alternates: { canonical: `${BASE_URL}/projects/${slug}` },
+    alternates: { canonical },
     openGraph: {
       title: ogTitle,
       description: ogDescription,
